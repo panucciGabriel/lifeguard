@@ -42,17 +42,41 @@ Por que ficou assim:
 
 ---
 
-### Sua vez: Lancamento
-
-Pistas:
-1. A história 3 diz o que um lançamento guarda: valor, data, categoria e visibilidade.
-2. Como saber se o dinheiro **entrou** ou **saiu**?
-3. Quem registrou o lançamento? (regra 1: todo lançamento tem dono)
-4. Ele pertence a qual grupo?
-5. Um campo de texto para dizer **o quê** ("pão", "salário") ajuda?
+### Lancamento ✅ (fechada em 29/09/2026)
 
 ```
 Lancamento
+- id: número inteiro, PK
+- pessoa_id: número inteiro, FK → Pessoa, obrigatório
+- grupo_id: número inteiro, FK → Grupo, opcional
+- nome: texto, obrigatório
+- tipo: opção (ENTRADA ou SAIDA), obrigatório
+- valor: decimal, obrigatório, sempre positivo
+- data: data, obrigatório
+- categoria_id: número inteiro, FK → Categoria, obrigatório
+- visibilidade: opção (PRIVADO ou GRUPO), obrigatório
+```
+
+Decisões:
+- **`valor` é decimal, nunca `double`/`float`.** Esses tipos guardam valores aproximados e fazem sumir centavos. Em Java o tipo vai ser `BigDecimal`.
+- **O sinal vem do `tipo`.** O valor é sempre positivo, e é o `tipo` que diz se o dinheiro entrou ou saiu.
+- **`categoria_id` é FK, não ENUM,** porque cada casal cria as próprias categorias.
+- **`grupo_id` é opcional**. A pessoa cria a conta antes de ter grupo e já pode lançar. Sem grupo, o lançamento aparece só no "meu".
+- **Regra:** `visibilidade = GRUPO` exige `grupo_id` preenchido, porque não dá para mostrar ao grupo algo que não tem grupo.
+
+---
+
+### Sua vez: Objetivo
+
+Pistas:
+1. A história 5 diz o que um objetivo guarda: nome, valor-alvo, prazo, dono e visibilidade.
+2. O **prazo** é obrigatório? Existe objetivo sem data ("reserva de emergência")?
+3. Dono e visibilidade seguem o mesmo padrão da `Lancamento`? Compare com ela.
+4. O **progresso em %** é atributo ou é calculado? Lembre da regra "o que dá para calcular não entra". De onde viria esse cálculo?
+5. Como saber que um objetivo foi **concluído** ou **desistido**? Precisa de um campo para isso?
+
+```
+Objetivo
 - id: número inteiro, PK
 -
 -
