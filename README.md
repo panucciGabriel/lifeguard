@@ -1,0 +1,18 @@
+# LifeGuard
+
+Painel financeiro para casais que responde uma pergunta: **"vamos conseguir alcançar os nossos objetivos?"**
+
+Projeto de estudo de Gabriel Panucci: fazer uma aplicação inteira, do planejamento ao deploy.
+
+## Etapas
+
+| # | Etapa | Status | Documento |
+|---|-------|--------|-----------|
+| 1 | Visão | ✅ fechada | [docs/visao.md](docs/visao.md) |
+| 2 | Requisitos | ✅ fechada | [docs/requisitos.md](docs/requisitos.md) |
+| 3 | Modelagem de dados | 🔄 em andamento | [docs/modelo-de-dados.md](docs/modelo-de-dados.md) |
+| 4 | Arquitetura | ⏳ | |
+| 5 | Setup | ⏳ | |
+| 6 | Código | ⏳ | |
+| 7 | Testes | ⏳ | |
+| 8 | Deploy | ⏳ | |
