@@ -66,19 +66,40 @@ Decisões:
 
 ---
 
-### Sua vez: Objetivo
-
-Pistas:
-1. A história 5 diz o que um objetivo guarda: nome, valor-alvo, prazo, dono e visibilidade.
-2. O **prazo** é obrigatório? Existe objetivo sem data ("reserva de emergência")?
-3. Dono e visibilidade seguem o mesmo padrão da `Lancamento`? Compare com ela.
-4. O **progresso em %** é atributo ou é calculado? Lembre da regra "o que dá para calcular não entra". De onde viria esse cálculo?
-5. Como saber que um objetivo foi **concluído** ou **desistido**? Precisa de um campo para isso?
+### Objetivo ✅ (fechada em 30/09/2026)
 
 ```
 Objetivo
 - id: número inteiro, PK
-- pessoa_id: numero inteiro, FK -> Pessoa, obrigatório
-- grupo_id: numero inteiro, FK -> Grupo, opcional
+- pessoa_id: número inteiro, FK → Pessoa, obrigatório
+- grupo_id: número inteiro, FK → Grupo, opcional
+- nome: texto, obrigatório
+- valor_alvo: decimal, obrigatório, sempre positivo
+- prazo: data, opcional
+- visibilidade: opção (PRIVADO ou GRUPO), obrigatório
+- status: opção (ATIVO, CONCLUIDO ou DESISTIDO), obrigatório, começa como ATIVO
+```
+
+Decisões:
+- **Os tipos são do modelo, não do Java.** `texto` e `data`, e não `String` e `LocalDate`. O modelo vale para qualquer linguagem e banco, e o Java entra na etapa 6.
+- **`prazo` é opcional,** porque existe objetivo sem data, como a reserva de emergência.
+- **Dono e visibilidade seguem a `Lancamento`,** inclusive a regra: `visibilidade = GRUPO` exige `grupo_id` preenchido.
+- **O progresso não é atributo**. O sistema soma os `Aporte` do objetivo e divide pelo `valor_alvo`. Guardar o progresso ou o total guardado repetiria um dado que já existe, e os dois podem se desencontrar. Guardar cada aporte, e não o total, também é o que permite fazer gráficos depois: evolução no tempo e quanto cada pessoa guardou.
+- **`status` com três estados**. Um sim/não não separa concluído de desistido, e desistir é uma decisão das pessoas, não uma conta. Quem muda o status é a pessoa.
+
+---
+
+### Sua vez: Aporte
+
+Pistas:
+1. A história 6 e a regra de negócio 3 dizem o que é um aporte: "guardamos R$ 300 para a viagem". Quais são as partes dessa frase?
+2. O aporte pertence a qual objetivo? Como isso vira atributo? Lembre de como `Lancamento` aponta para `Categoria`.
+3. Para o gráfico de evolução no tempo, o que cada aporte precisa guardar?
+4. Para o gráfico "quem guardou quanto", o que cada aporte precisa guardar?
+5. O valor pode ser zero ou negativo? E se o casal precisar **tirar** dinheiro do objetivo, isso é outro aporte ou outra coisa? (Pense antes de responder: é a pergunta mais difícil desta entidade.)
+
+```
+Aporte
+- id: número inteiro, PK
 -
 ```
