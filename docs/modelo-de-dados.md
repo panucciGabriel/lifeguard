@@ -78,7 +78,7 @@ Pistas:
 ```
 Objetivo
 - id: número inteiro, PK
--
--
+- pessoa_id: numero inteiro, FK -> Pessoa, obrigatório
+- grupo_id: numero inteiro, FK -> Grupo, opcional
 -
 ```
