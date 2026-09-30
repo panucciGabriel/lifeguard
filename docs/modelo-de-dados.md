@@ -89,17 +89,21 @@ Decisões:
 
 ---
 
-### Sua vez: Aporte
-
-Pistas:
-1. A história 6 e a regra de negócio 3 dizem o que é um aporte: "guardamos R$ 300 para a viagem". Quais são as partes dessa frase?
-2. O aporte pertence a qual objetivo? Como isso vira atributo? Lembre de como `Lancamento` aponta para `Categoria`.
-3. Para o gráfico de evolução no tempo, o que cada aporte precisa guardar?
-4. Para o gráfico "quem guardou quanto", o que cada aporte precisa guardar?
-5. O valor pode ser zero ou negativo? E se o casal precisar **tirar** dinheiro do objetivo, isso é outro aporte ou outra coisa? (Pense antes de responder: é a pergunta mais difícil desta entidade.)
+### Aporte ✅ (fechada em 30/09/2026)
 
 ```
 Aporte
 - id: número inteiro, PK
--
+- objetivo_id: número inteiro, FK → Objetivo, obrigatório
+- pessoa_id: número inteiro, FK → Pessoa, obrigatório
+- tipo: opção (DEPOSITO ou RETIRADA), obrigatório
+- valor: decimal, obrigatório, sempre positivo
+- data: data, obrigatório
 ```
+
+Decisões:
+- **`valor`, não `valor_alvo`.** O alvo é a meta e fica no `Objetivo`. O aporte guarda quanto entrou ou saiu naquele dia.
+- **Sem `grupo_id`**. O grupo se descobre pelo objetivo (`Aporte` → `Objetivo` → `grupo_id`). Guardar de novo repetiria um dado. Pelo mesmo motivo, o aporte não tem `visibilidade` própria: ele segue a do objetivo.
+- **Retirada é um aporte com `tipo = RETIRADA`**. É o mesmo padrão da `Lancamento`: o valor é sempre positivo e o `tipo` dá a direção. Um valor negativo deixaria passar erro de digitação, e apagar aportes antigos apagaria a história.
+- **Progresso** = (soma dos DEPOSITO − soma das RETIRADA) ÷ `valor_alvo`.
+- **`pessoa_id` e `data`** alimentam os gráficos: quem guardou quanto e evolução no tempo.
