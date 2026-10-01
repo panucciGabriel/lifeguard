@@ -7,7 +7,7 @@
 | **MVP** | login e grupo · registrar lançamento · resumo do mês · objetivos com progresso |
 | **V2** | dívidas · contas fixas · limite por categoria |
 | **V3** | agente de IA |
-| **Depois** | investimentos · importar extrato · notificações · versão para celular |
+| **Depois** | investimentos · importar extrato · notificações · versão para celular · login com dois fatores |
 
 ## Regras de negócio (29/09/2026)
 

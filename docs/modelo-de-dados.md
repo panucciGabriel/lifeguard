@@ -107,3 +107,21 @@ Decisões:
 - **Retirada é um aporte com `tipo = RETIRADA`**. É o mesmo padrão da `Lancamento`: o valor é sempre positivo e o `tipo` dá a direção. Um valor negativo deixaria passar erro de digitação, e apagar aportes antigos apagaria a história.
 - **Progresso** = (soma dos DEPOSITO − soma das RETIRADA) ÷ `valor_alvo`.
 - **`pessoa_id` e `data`** alimentam os gráficos: quem guardou quanto e evolução no tempo.
+
+---
+
+### Pessoa ✅ (fechada em 30/09/2026)
+
+```
+Pessoa
+- id: número inteiro, PK
+- nome: texto, obrigatório
+- email: texto, obrigatório, único
+- senha_hash: texto, obrigatório
+```
+
+Decisões:
+- **`email` é único,** porque o login procura a pessoa pelo e-mail e precisa achar uma conta só.
+- **A senha é guardada como hash**. O hash é uma conta de mão única: no login, o app aplica a mesma conta ao que foi digitado e compara os dois resultados. Nem o app sabe a senha, e quem roubar o banco não consegue lê-la. O nome `senha_hash` deixa claro que a coluna **não** guarda a senha. Em Java, isso vai ser o BCrypt (etapa 6).
+- **Sem `grupo_id`.** A ligação com o grupo é da `Membro` (N:N).
+- **Dois fatores fica para depois.** É um segundo passo no login, com atributos e telas próprios, e não uma regra da senha. Vai para a lista "Depois" dos requisitos.
