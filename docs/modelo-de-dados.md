@@ -125,3 +125,19 @@ Decisões:
 - **A senha é guardada como hash**. O hash é uma conta de mão única: no login, o app aplica a mesma conta ao que foi digitado e compara os dois resultados. Nem o app sabe a senha, e quem roubar o banco não consegue lê-la. O nome `senha_hash` deixa claro que a coluna **não** guarda a senha. Em Java, isso vai ser o BCrypt (etapa 6).
 - **Sem `grupo_id`.** A ligação com o grupo é da `Membro` (N:N).
 - **Dois fatores fica para depois.** É um segundo passo no login, com atributos e telas próprios, e não uma regra da senha. Vai para a lista "Depois" dos requisitos.
+
+---
+
+### Sua vez: Grupo
+
+Pistas:
+1. A história 2 diz: "criar um grupo e convidar meu parceiro". O que um grupo precisa ter para aparecer na tela? Pense em como a pessoa sabe em qual grupo está.
+2. **Quem é o dono do grupo?** Antes de escrever um `dono_id`, lembre que a `Membro` já guarda o papel (dono ou membro) de cada pessoa. Guardar de novo aqui seria repetir um dado?
+3. **Quem são as pessoas do grupo?** Grupo não guarda lista de pessoas. Isso também é trabalho da `Membro`.
+4. **O convite:** como uma pessoa chama a outra para dentro do grupo? Escreva como achar que deve ser. Essa é a pergunta difícil desta entidade.
+
+```
+Grupo
+- id: número inteiro, PK
+-
+```
