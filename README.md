@@ -10,7 +10,7 @@ Projeto de estudo de Gabriel Panucci: fazer uma aplicação inteira, do planejam
 |---|-------|--------|-----------|
 | 1 | Visão | ✅ fechada | [docs/visao.md](docs/visao.md) |
 | 2 | Requisitos | ✅ fechada | [docs/requisitos.md](docs/requisitos.md) |
-| 3 | Modelagem de dados | 🔄 em andamento | [docs/modelo-de-dados.md](docs/modelo-de-dados.md) |
+| 3 | Modelagem de dados | ✅ fechada | [docs/modelo-de-dados.md](docs/modelo-de-dados.md) |
 | 4 | Arquitetura | ⏳ | |
 | 5 | Setup | ⏳ | |
 | 6 | Código | ⏳ | |
