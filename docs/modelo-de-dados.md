@@ -31,7 +31,7 @@ Uma linha por atributo: **nome: tipo, regras**.
 Categoria
 - id: número inteiro, PK
 - nome: texto, obrigatório
-- grupo_id: número inteiro, FK → Grupo, obrigatório
+- grupo_id: número inteiro, FK → Grupo, opcional
 ```
 
 Por que ficou assim:
@@ -39,6 +39,7 @@ Por que ficou assim:
 - `nome`: "Mercado", "Aluguel"… Uma categoria sem nome não serve para nada, então é obrigatório.
 - `grupo_id`: cada casal cria as próprias categorias. Por isso a categoria aponta para o grupo (é a FK).
 - `nome` não é único porque dois casais diferentes podem ter uma categoria chamada "Mercado".
+- **Mudança em 06/10/2026: `grupo_id` passou a ser opcional**. Com ele obrigatório, quem ainda não tem grupo não tinha nenhuma categoria e não conseguia fazer o primeiro lançamento, porque `categoria_id` é obrigatório na `Lancamento`. Agora a categoria **sem grupo** é uma categoria padrão do app ("Mercado", "Transporte"…), que todo mundo vê, e a categoria **com grupo** é criada pelo casal e só ele vê.
 
 ---
 
@@ -162,4 +163,40 @@ Decisões:
 
 ---
 
-Todas as entidades do MVP estão fechadas: `Categoria`, `Lancamento`, `Objetivo`, `Aporte`, `Pessoa`, `Grupo` e `Membro`. **Próximo:** as ligações entre as tabelas (cardinalidades e diagrama), que fecham a etapa 3.
+## Ligações entre as tabelas ✅ (fechadas em 06/10/2026)
+
+Regra: **a FK fica sempre do lado "N".** Toda FK do modelo é simples, então toda ligação é 1:N. A exceção é `Pessoa` ↔ `Grupo`, que é N:N e passa pela `Membro`.
+
+| Ligação | FK fica em | Cardinalidade |
+|---|---|---|
+| Pessoa → Lancamento | `Lancamento.pessoa_id` | 1:N |
+| Grupo → Lancamento | `Lancamento.grupo_id` (opcional) | 1:N |
+| Categoria → Lancamento | `Lancamento.categoria_id` | 1:N |
+| Grupo → Categoria | `Categoria.grupo_id` (opcional) | 1:N |
+| Pessoa → Objetivo | `Objetivo.pessoa_id` | 1:N |
+| Grupo → Objetivo | `Objetivo.grupo_id` (opcional) | 1:N |
+| Objetivo → Aporte | `Aporte.objetivo_id` | 1:N |
+| Pessoa → Aporte | `Aporte.pessoa_id` | 1:N |
+| Pessoa ↔ Grupo | `Membro` (as duas FKs) | N:N |
+
+Montando a tabela, apareceu um furo: quem não tem grupo não tinha nenhuma categoria e não conseguia lançar. Corrigido na `Categoria` (ver acima).
+
+```mermaid
+erDiagram
+    PESSOA ||--o{ MEMBRO : "participa"
+    GRUPO ||--o{ MEMBRO : "tem"
+    PESSOA ||--o{ LANCAMENTO : "lança"
+    GRUPO |o--o{ LANCAMENTO : "compartilha"
+    CATEGORIA ||--o{ LANCAMENTO : "classifica"
+    GRUPO |o--o{ CATEGORIA : "cria"
+    PESSOA ||--o{ OBJETIVO : "cria"
+    GRUPO |o--o{ OBJETIVO : "compartilha"
+    OBJETIVO ||--o{ APORTE : "recebe"
+    PESSOA ||--o{ APORTE : "faz"
+```
+
+No diagrama, `||` é "exatamente um", `|o` é "zero ou um" (FK opcional) e `o{` é "zero ou vários".
+
+---
+
+**A etapa 3 (modelagem de dados) está fechada.** Entidades do MVP: `Categoria`, `Lancamento`, `Objetivo`, `Aporte`, `Pessoa`, `Grupo` e `Membro`.
