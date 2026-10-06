@@ -128,16 +128,33 @@ Decisões:
 
 ---
 
-### Sua vez: Grupo
-
-Pistas:
-1. A história 2 diz: "criar um grupo e convidar meu parceiro". O que um grupo precisa ter para aparecer na tela? Pense em como a pessoa sabe em qual grupo está.
-2. **Quem é o dono do grupo?** Antes de escrever um `dono_id`, lembre que a `Membro` já guarda o papel (dono ou membro) de cada pessoa. Guardar de novo aqui seria repetir um dado?
-3. **Quem são as pessoas do grupo?** Grupo não guarda lista de pessoas. Isso também é trabalho da `Membro`.
-4. **O convite:** como uma pessoa chama a outra para dentro do grupo? Escreva como achar que deve ser. Essa é a pergunta difícil desta entidade.
+### Grupo ✅ (fechada em 06/10/2026)
 
 ```
 Grupo
 - id: número inteiro, PK
--
+- nome: texto, obrigatório
+- codigo_convite: texto, obrigatório, único
+```
+
+Decisões:
+- **`nome`** é o que aparece na tela, e é por ele que a pessoa sabe em qual grupo está. A data de criação ficou de fora porque nenhuma história pede.
+- **Sem `dono_id`**. Quem é dono fica guardado só na `Membro`, no `papel`. Se o dono ficasse nos dois lugares, um dia os dois poderiam discordar. É o mesmo motivo que tirou o progresso do `Objetivo`.
+- **Sem lista de pessoas.** Quem guarda as pessoas de cada grupo é a `Membro`.
+- **Convite por código**. O grupo tem um código (ex.: `K7P2QX`), que uma pessoa manda pelo WhatsApp e a outra digita no app. Funciona mesmo que a convidada ainda não tenha conta: primeiro ela cria a conta (história 1), depois entra com o código. O código é **único**, senão o app não saberia em qual grupo colocar a pessoa. Um convite por e-mail travaria se ela ainda não tivesse conta, e uma entidade `Convite` só valeria a pena com muitos grupos.
+
+---
+
+### Sua vez: Membro
+
+A `Membro` liga `Pessoa` e `Grupo` (N:N) e guarda o papel de cada pessoa no grupo.
+
+Pistas:
+1. **As duas FKs:** quais são, e são obrigatórias?
+2. **O `papel`:** que opções ele tem? Quem cria o grupo fica com qual papel, e quem entra pelo código fica com qual?
+3. **A mesma pessoa pode aparecer duas vezes no mesmo grupo?** Se não pode, o que impede? Dica: é a chave composta da questão 4 da Avaliação 4.
+
+```
+Membro
+- 
 ```
