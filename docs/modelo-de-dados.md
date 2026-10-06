@@ -145,16 +145,21 @@ Decisões:
 
 ---
 
-### Sua vez: Membro
-
-A `Membro` liga `Pessoa` e `Grupo` (N:N) e guarda o papel de cada pessoa no grupo.
-
-Pistas:
-1. **As duas FKs:** quais são, e são obrigatórias?
-2. **O `papel`:** que opções ele tem? Quem cria o grupo fica com qual papel, e quem entra pelo código fica com qual?
-3. **A mesma pessoa pode aparecer duas vezes no mesmo grupo?** Se não pode, o que impede? Dica: é a chave composta da questão 4 da Avaliação 4.
+### Membro ✅ (fechada em 06/10/2026)
 
 ```
 Membro
-- 
+- pessoa_id: número inteiro, FK → Pessoa, obrigatório
+- grupo_id: número inteiro, FK → Grupo, obrigatório
+- papel: opção (DONO ou MEMBRO), obrigatório
+- PK: (pessoa_id, grupo_id)
 ```
+
+Decisões:
+- **As duas FKs são obrigatórias**. Cada linha diz "esta pessoa está neste grupo", e sem um dos dois ela não diz nada. Quem ainda não tem grupo não aparece na `Membro`. Na `Lancamento`, o `grupo_id` é opcional porque um lançamento existe sem grupo, e um membro sem grupo não existe.
+- **`papel` é uma opção fechada**. Quem cria o grupo vira DONO, e quem entra pelo código vira MEMBRO. Assim nenhum grupo fica sem dono, e a opção fechada evita erro de digitação, no mesmo padrão de `tipo` e `visibilidade`.
+- **A PK é composta: (pessoa_id, grupo_id)**. A mesma pessoa não entra duas vezes no mesmo grupo, nem se digitar o código duas vezes, porque o próprio banco recusa a linha repetida. A regra fica no banco, e não depende de o app lembrar de conferir.
+
+---
+
+Todas as entidades do MVP estão fechadas: `Categoria`, `Lancamento`, `Objetivo`, `Aporte`, `Pessoa`, `Grupo` e `Membro`. **Próximo:** as ligações entre as tabelas (cardinalidades e diagrama), que fecham a etapa 3.
