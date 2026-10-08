@@ -1,12 +1,14 @@
 # Etapa 4 — Arquitetura
 
+> **Fechada em 08/10/2026.** Next.js (Vercel) → API Spring Boot em três camadas, com login JWT (Render) → PostgreSQL (Neon).
+
 ## Pontos a decidir
 
 1. As partes do app ✅
 2. As camadas do back-end ✅
 3. O banco de dados ✅
 4. O login ✅
-5. Onde o app vai rodar
+5. Onde o app vai rodar ✅
 
 ---
 
@@ -62,3 +64,35 @@ Tela → LancamentoController → LancamentoService → LancamentoRepository →
 4. O Next.js manda o token em todo pedido. O back-end confere a assinatura e sabe quem é, sem perguntar a senha de novo.
 
 **Por quê:** combina com front e back separados (ponto 1), é o que o saas-fitness usa e aparece muito em vaga Spring. Descartados: sessão (dá mais trabalho com front e back separados) e login de terceiros (ensina pouco, cria dependência e deixa a `senha_hash` sem uso).
+
+## 5. Onde o app vai rodar (08/10/2026)
+
+**Cada peça num serviço gratuito.** A configuração de verdade fica para a etapa 8 (deploy). Até lá, tudo roda no computador do Gabriel.
+
+| Peça | Serviço |
+|------|---------|
+| Front-end (Next.js) | Vercel |
+| Back-end (Spring Boot) | Render |
+| Banco (PostgreSQL) | Neon |
+
+- **Limite conhecido:** no plano grátis o back-end dorme depois de uns 15 minutos sem uso, e o primeiro acesso demora cerca de 1 minuto.
+- **Dá para mudar para um servidor próprio (VPS) depois:** o `.jar` do Spring Boot e o Next.js rodam em qualquer máquina, e os dados vão com `pg_dump` / `pg_restore`.
+
+**Regras para a mudança continuar fácil:**
+1. Endereços e senhas ficam em **variáveis de ambiente**, nunca no código.
+2. Nada de recursos que só existem num serviço (funções especiais da Vercel, branches do Neon). Só Spring Boot, Next.js e PostgreSQL comuns.
+
+**Por quê:** custo zero e acesso pelo celular de qualquer lugar. Descartados por agora: VPS (custo mensal e manutenção) e só local (a outra pessoa não conseguiria usar).
+
+---
+
+## Resumo
+
+```mermaid
+flowchart LR
+  Tela["Front-end<br/>Next.js · Vercel"] -- "pedido + token JWT" --> C
+  subgraph API["Back-end · Spring Boot · Render"]
+    C[Controller] --> S[Service] --> R[Repository]
+  end
+  R --> Banco[("PostgreSQL · Neon")]
+```
