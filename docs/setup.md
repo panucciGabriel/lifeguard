@@ -33,3 +33,11 @@ lifeguard/
 ```
 
 **Por quê:** tudo do LifeGuard num lugar só. Um commit pode mexer no back e no front juntos, e a documentação fica ao lado do código. O exemplo do IntelliJ (`src/Main.java`) foi removido. Descartados: dois repositórios (documentação separada do código, mudanças em dois lugares) e tudo misturado na raiz.
+
+## 2. Projeto Spring Boot
+
+### Ferramenta de build (08/10/2026)
+
+**Maven**, com o Maven Wrapper (`mvnw`), então não precisa instalar nada. As bibliotecas ficam listadas no `backend/pom.xml`.
+
+**Por quê:** é o mesmo do saas-fitness-backend, é previsível e é o que mais aparece em tutoriais e vagas. Descartado: Gradle (mais curto, mas com erros mais difíceis de entender no começo).
