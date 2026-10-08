@@ -5,7 +5,7 @@
 1. As partes do app ✅
 2. As camadas do back-end ✅
 3. O banco de dados ✅
-4. O login
+4. O login ✅
 5. Onde o app vai rodar
 
 ---
@@ -51,3 +51,14 @@ Tela → LancamentoController → LancamentoService → LancamentoRepository →
 - **H2** (banco dentro do app) fica só para os testes, na etapa 7.
 
 **Por quê:** gratuito, muito usado em vaga Java e com hospedagem grátis (Neon, Supabase) para o deploy. Descartados: MySQL (funciona, mas aparece menos em hospedagem grátis e em projeto Spring novo) e H2 como banco principal (não serve para guardar dados de verdade).
+
+## 4. O login (08/10/2026)
+
+**Token (JWT)** com Spring Security.
+
+1. A pessoa manda e-mail e senha.
+2. O back-end compara a senha com o `senha_hash` (BCrypt, decidido em 30/09).
+3. Se acertar, devolve um token assinado ("esta é a Ana, vale até amanhã").
+4. O Next.js manda o token em todo pedido. O back-end confere a assinatura e sabe quem é, sem perguntar a senha de novo.
+
+**Por quê:** combina com front e back separados (ponto 1), é o que o saas-fitness usa e aparece muito em vaga Spring. Descartados: sessão (dá mais trabalho com front e back separados) e login de terceiros (ensina pouco, cria dependência e deixa a `senha_hash` sem uso).
