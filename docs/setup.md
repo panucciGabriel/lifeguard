@@ -65,5 +65,8 @@ lifeguard/
 Gerado no [Spring Initializr](https://start.spring.io): Maven, Spring Boot 4.1.1, Java 25, Jar, Properties. Está em `backend/`. Compila com `./mvnw compile`.
 
 > **Atenção:** o `JAVA_HOME` desta máquina aponta para o JDK 21. No terminal, o Maven usa esse JDK e dá o erro `release version 25 not supported`. Com o JDK 25 no `JAVA_HOME`, o projeto compila.
+>
+> **Decisão (08/10):** o `JAVA_HOME` continua no 21, porque o saas-fitness-backend (Boot 3.3.4 + Lombok) depende dele. No IntelliJ o LifeGuard usa o SDK 25 do projeto. No terminal, o JDK 25 vai só no comando:
+> `JAVA_HOME="C:\Program Files\Java\jdk-25.0.4" ./mvnw compile`
 
 Rodar o app ainda dá `Failed to configure a DataSource`. Isso é esperado, porque o banco vem no ponto 3.
