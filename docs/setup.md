@@ -41,3 +41,15 @@ lifeguard/
 **Maven**, com o Maven Wrapper (`mvnw`), então não precisa instalar nada. As bibliotecas ficam listadas no `backend/pom.xml`.
 
 **Por quê:** é o mesmo do saas-fitness-backend, é previsível e é o que mais aparece em tutoriais e vagas. Descartado: Gradle (mais curto, mas com erros mais difíceis de entender no começo).
+
+### Bibliotecas iniciais (08/10/2026)
+
+**O mínimo para a primeira resposta:** Spring Web, Spring Data JPA e o driver do PostgreSQL. Java 25.
+
+| Biblioteca | Para quê |
+|------------|----------|
+| Spring Web | Receber pedidos e responder (a API) |
+| Spring Data JPA | Tabela do banco vira classe Java, sem SQL na mão |
+| PostgreSQL Driver | Ligar o Java ao PostgreSQL |
+
+**Por quê:** cada peça entra quando for usada, então um erro novo é fácil de rastrear. Spring Security e Validation entram junto com o login; Flyway fica para depois. Descartados por agora: começar já com Security (todas as rotas trancadas desde o primeiro teste) e com Flyway (mais uma coisa para aprender de uma vez).
