@@ -3,7 +3,7 @@
 ## Pontos a decidir
 
 1. Como o repositório se organiza ✅
-2. Criar o projeto Spring Boot
+2. Criar o projeto Spring Boot ✅
 3. Preparar o banco no PostgreSQL
 4. Ligar o back-end ao banco e ver a primeira resposta
 5. Criar o projeto Next.js
@@ -59,3 +59,11 @@ lifeguard/
 **`com.gabrielpanucci.lifeguard`** (Group `com.gabrielpanucci`, Artifact `lifeguard`).
 
 **Por quê:** é um projeto pessoal e vai para o GitHub, então leva o nome do autor. Descartados: `br.com.lifeguard` (domínio que o app não tem) e `com.lifeguard` (domínio de outra pessoa).
+
+### Projeto gerado (08/10/2026)
+
+Gerado no [Spring Initializr](https://start.spring.io): Maven, Spring Boot 4.1.1, Java 25, Jar, Properties. Está em `backend/`. Compila com `./mvnw compile`.
+
+> **Atenção:** o `JAVA_HOME` desta máquina aponta para o JDK 21. No terminal, o Maven usa esse JDK e dá o erro `release version 25 not supported`. Com o JDK 25 no `JAVA_HOME`, o projeto compila.
+
+Rodar o app ainda dá `Failed to configure a DataSource`. Isso é esperado, porque o banco vem no ponto 3.
