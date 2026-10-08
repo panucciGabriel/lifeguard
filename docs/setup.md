@@ -53,3 +53,9 @@ lifeguard/
 | PostgreSQL Driver | Ligar o Java ao PostgreSQL |
 
 **Por quê:** cada peça entra quando for usada, então um erro novo é fácil de rastrear. Spring Security e Validation entram junto com o login; Flyway fica para depois. Descartados por agora: começar já com Security (todas as rotas trancadas desde o primeiro teste) e com Flyway (mais uma coisa para aprender de uma vez).
+
+### Nome do pacote (08/10/2026)
+
+**`com.gabrielpanucci.lifeguard`** (Group `com.gabrielpanucci`, Artifact `lifeguard`).
+
+**Por quê:** é um projeto pessoal e vai para o GitHub, então leva o nome do autor. Descartados: `br.com.lifeguard` (domínio que o app não tem) e `com.lifeguard` (domínio de outra pessoa).
