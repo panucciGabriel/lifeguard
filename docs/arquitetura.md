@@ -4,7 +4,7 @@
 
 1. As partes do app ✅
 2. As camadas do back-end ✅
-3. O banco de dados
+3. O banco de dados ✅
 4. O login
 5. Onde o app vai rodar
 
@@ -42,3 +42,12 @@ Tela → LancamentoController → LancamentoService → LancamentoRepository →
 ```
 
 **Por quê:** é o padrão do Spring Boot. As regras ficam num lugar só (`Service`), e o agente de IA da V3 usa as mesmas regras sem copiar código. Descartadas: tudo no `Controller` (regras espalhadas e repetidas) e arquitetura hexagonal (5–6 arquivos por funcionalidade, cerimônia demais para o MVP).
+
+## 3. O banco de dados (08/10/2026)
+
+**PostgreSQL** para o app. As 7 tabelas da etapa 3 vivem nele.
+
+- Valores em dinheiro usam `numeric`, que guarda o valor exato (R$ 0,10 + R$ 0,20 = R$ 0,30). No Java, `BigDecimal`.
+- **H2** (banco dentro do app) fica só para os testes, na etapa 7.
+
+**Por quê:** gratuito, muito usado em vaga Java e com hospedagem grátis (Neon, Supabase) para o deploy. Descartados: MySQL (funciona, mas aparece menos em hospedagem grátis e em projeto Spring novo) e H2 como banco principal (não serve para guardar dados de verdade).
