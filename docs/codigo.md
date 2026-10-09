@@ -55,3 +55,17 @@ Em `model/Pessoa.java`.
 - Construtor vazio `protected`, porque o JPA precisa dele para montar o objeto quando lê do banco.
 - Conferido: com `ddl-auto=validate`, o app liga, ou seja, a classe bate com a tabela.
 - **Construtor com `nome`, `email` e `senhaHash`, sem `id`** (o banco gera) e **getters para os quatro**. **Sem setters:** nada muda depois da criação ainda; um setter entra quando uma história pedir.
+
+### `PessoaRepository` (09/10/2026)
+
+```java
+public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
+    Optional<Pessoa> findByEmail(String email);   // login
+    boolean existsByEmail(String email);          // cadastro
+}
+```
+
+- **Interface, não classe:** o Spring escreve a implementação. `JpaRepository<Pessoa, Long>` já traz `save`, `findById`, `findAll` e `delete`.
+- **O nome do método vira a consulta:** `findByEmail` → `SELECT ... WHERE email = ?`.
+- `Optional` porque o login pode não achar ninguém.
+- Conferido: o app liga e encontra 1 repositório JPA.
