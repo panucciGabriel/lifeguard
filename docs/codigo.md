@@ -75,3 +75,13 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 **Só a peça do hash:** `spring-security-crypto` (7.1.1, versão controlada pelo Spring Boot). O BCrypt fica num lugar só, `config/SenhaConfig.java`, como um `PasswordEncoder`: o cadastro usa para gerar o hash e o login vai usar para conferir. As rotas continuam abertas; o Spring Security completo entra no login.
 
 **Por quê:** cada peça entra quando é usada, e um erro no cadastro é do código do cadastro, não de um `403` do Security. O Security completo já traz essa mesma peça, então nada se perde. Descartados: Security completo agora e SHA-256 na mão (rápido demais para senha).
+
+### ⏸️ Próximo passo: `PessoaService` (pausado em 09/10/2026)
+
+O Gabriel escreve `service/PessoaService.java` a partir do exemplo `LivroService` (passado no chat):
+
+- `@Service`, com **duas** dependências `private final`, `PessoaRepository` e `PasswordEncoder`, recebidas **pelo mesmo construtor** (injeção de dependência).
+- Método `cadastrar(String nome, String email, String senha)`:
+  1. se `existsByEmail` → `throw new IllegalArgumentException("E-mail já cadastrado")`;
+  2. `String senhaHash = passwordEncoder.encode(senha);`
+  3. `new Pessoa(nome, email, senhaHash)` e `save`. Nunca salvar a senha.
