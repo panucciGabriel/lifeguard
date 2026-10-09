@@ -12,7 +12,7 @@ Projeto de estudo de Gabriel Panucci: fazer uma aplicação inteira, do planejam
 | 2 | Requisitos | ✅ fechada | [docs/requisitos.md](docs/requisitos.md) |
 | 3 | Modelagem de dados | ✅ fechada | [docs/modelo-de-dados.md](docs/modelo-de-dados.md) |
 | 4 | Arquitetura | ✅ fechada | [docs/arquitetura.md](docs/arquitetura.md) |
-| 5 | Setup | 🔄 em andamento | [docs/setup.md](docs/setup.md) |
+| 5 | Setup | ✅ fechada | [docs/setup.md](docs/setup.md) |
 | 6 | Código | ⏳ | |
 | 7 | Testes | ⏳ | |
 | 8 | Deploy | ⏳ | |

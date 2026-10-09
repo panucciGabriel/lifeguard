@@ -6,7 +6,7 @@
 2. Criar o projeto Spring Boot ✅
 3. Preparar o banco no PostgreSQL ✅
 4. Ligar o back-end ao banco e ver a primeira resposta ✅
-5. Criar o projeto Next.js
+5. Criar o projeto Next.js ✅
 
 ## Ponto de partida (08/10/2026)
 
@@ -107,4 +107,24 @@ No Render, as mesmas três variáveis vão ser cadastradas no painel. Conferido:
 > **Lição:** o Spring só encontra classes **dentro do pacote do `LifeguardApplication`** (`com.gabrielpanucci.lifeguard`) ou abaixo dele. Na primeira tentativa o pacote `controller` foi criado direto em `java/`, e a rota deu Whitelabel Error Page (404).
 
 **Por quê:** é a primeira classe Controller, mostrando a camada sozinha antes de Service e Repository. Descartados: Spring Actuator (sem código para aprender) e começar por `GET /api/lancamentos` (tudo de uma vez).
+
+## 5. Projeto Next.js (09/10/2026)
+
+**Next.js 16.4 com TypeScript e Tailwind CSS**, App Router, ESLint, sem pasta `src/` e alias `@/*`. É o mesmo jeito do dnp-performance-landing e da vitrine. Está em `frontend/`.
+
+Gerado com:
+
+```bash
+npx create-next-app@16.4.0 frontend --ts --tailwind --eslint --app --no-src-dir --no-react-compiler --import-alias "@/*" --use-npm --disable-git
+```
+
+Conferido: `npm run build` passa. Para ver: `cd frontend` e `npm run dev`, depois abrir http://localhost:3000.
+
+> `npm audit` aponta 5 alertas "high" no pacote `braces`, que vem com as ferramentas de desenvolvimento (ESLint). Não vai para o site publicado. `npm audit fix --force` quebraria versões, então fica para quando o Next atualizar.
+
+**Por quê:** TypeScript avisa erro de tipo antes de rodar e pensa parecido com o Java. Tailwind já é conhecido dos outros projetos. Descartados: JavaScript puro, CSS Modules e shadcn/ui por agora (pode entrar depois, por cima do Tailwind).
+
+---
+
+**Etapa 5 fechada.**
 
