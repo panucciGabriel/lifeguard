@@ -5,7 +5,7 @@
 1. Como o repositório se organiza ✅
 2. Criar o projeto Spring Boot ✅
 3. Preparar o banco no PostgreSQL ✅
-4. Ligar o back-end ao banco e ver a primeira resposta
+4. Ligar o back-end ao banco e ver a primeira resposta ✅
 5. Criar o projeto Next.js
 
 ## Ponto de partida (08/10/2026)
@@ -99,4 +99,12 @@ No Render, as mesmas três variáveis vão ser cadastradas no painel. Conferido:
 > O IntelliJ e o terminal só enxergam variáveis novas depois de **fechados e abertos de novo**.
 
 **Por quê:** a mesma regra no computador e no Render, e não existe arquivo com senha que possa vazar. Descartados: `application-local.properties` fora do Git (risco de ir para o GitHub por engano) e variáveis só na Run Configuration do IntelliJ (não funciona no terminal).
+
+### Primeira resposta (09/10/2026)
+
+**`GET /api/status` → `{"status":"ok"}`**, no `controller/StatusController.java`. Serve de teste de vida do app e o Render pode usar essa rota para saber se o back-end está no ar.
+
+> **Lição:** o Spring só encontra classes **dentro do pacote do `LifeguardApplication`** (`com.gabrielpanucci.lifeguard`) ou abaixo dele. Na primeira tentativa o pacote `controller` foi criado direto em `java/`, e a rota deu Whitelabel Error Page (404).
+
+**Por quê:** é a primeira classe Controller, mostrando a camada sozinha antes de Service e Repository. Descartados: Spring Actuator (sem código para aprender) e começar por `GET /api/lancamentos` (tudo de uma vez).
 
