@@ -83,3 +83,20 @@ CREATE DATABASE lifeguard OWNER lifeguard;
 Criado pelo SQL Shell (psql), entrando como `postgres`. Conferido: o usuário `lifeguard` entra e consegue criar tabela. A senha **não fica no repositório**; o app vai ler a senha de uma variável de ambiente (ponto 4).
 
 **Por quê:** se algo der errado no app, ele só alcança os próprios dados, e é o mesmo jeito que vai funcionar no Neon. Descartados: usar o `postgres` (administrador, enxerga todos os bancos) e PostgreSQL no Docker (mais uma ferramenta agora).
+
+## 4. Back-end ligado ao banco (09/10/2026)
+
+**Endereço, usuário e senha ficam em variáveis de ambiente do Windows** (do usuário): `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`. O `application.properties` só lê essas variáveis:
+
+```properties
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+```
+
+No Render, as mesmas três variáveis vão ser cadastradas no painel. Conferido: o app sobe, o pool de conexões abre (`HikariPool-1 - Start completed`, PostgreSQL 18.3) e o Tomcat responde na porta 8080.
+
+> O IntelliJ e o terminal só enxergam variáveis novas depois de **fechados e abertos de novo**.
+
+**Por quê:** a mesma regra no computador e no Render, e não existe arquivo com senha que possa vazar. Descartados: `application-local.properties` fora do Git (risco de ir para o GitHub por engano) e variáveis só na Run Configuration do IntelliJ (não funciona no terminal).
+
