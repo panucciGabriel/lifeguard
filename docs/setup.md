@@ -4,7 +4,7 @@
 
 1. Como o repositório se organiza ✅
 2. Criar o projeto Spring Boot ✅
-3. Preparar o banco no PostgreSQL
+3. Preparar o banco no PostgreSQL ✅
 4. Ligar o back-end ao banco e ver a primeira resposta
 5. Criar o projeto Next.js
 
@@ -70,3 +70,16 @@ Gerado no [Spring Initializr](https://start.spring.io): Maven, Spring Boot 4.1.1
 > `JAVA_HOME="C:\Program Files\Java\jdk-25.0.4" ./mvnw compile`
 
 Rodar o app ainda dá `Failed to configure a DataSource`. Isso é esperado, porque o banco vem no ponto 3.
+
+## 3. Banco no PostgreSQL (09/10/2026)
+
+**Banco `lifeguard` com usuário próprio `lifeguard`**, dono só desse banco.
+
+```sql
+CREATE USER lifeguard WITH PASSWORD '...';
+CREATE DATABASE lifeguard OWNER lifeguard;
+```
+
+Criado pelo SQL Shell (psql), entrando como `postgres`. Conferido: o usuário `lifeguard` entra e consegue criar tabela. A senha **não fica no repositório**; o app vai ler a senha de uma variável de ambiente (ponto 4).
+
+**Por quê:** se algo der errado no app, ele só alcança os próprios dados, e é o mesmo jeito que vai funcionar no Neon. Descartados: usar o `postgres` (administrador, enxerga todos os bancos) e PostgreSQL no Docker (mais uma ferramenta agora).
