@@ -26,3 +26,21 @@
 > **Regra:** um arquivo `V` que já rodou **nunca é editado**. Para mudar uma tabela, cria-se um arquivo novo (`V2__...`).
 
 **Por quê:** o modelo da etapa 3 vira SQL quase linha por linha, o banco do computador e o do Neon ficam iguais, e cada mudança no banco fica no Git. Descartados: JPA criando as tabelas (`ddl-auto=update`, inseguro no Neon) e JPA agora + Flyway antes do deploy (o SQL de tudo de uma vez no fim).
+
+### Tabela `pessoa` (09/10/2026)
+
+Em `V1__criar_tabela_pessoa.sql`:
+
+```sql
+CREATE TABLE pessoa (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha_hash VARCHAR(60) NOT NULL
+);
+```
+
+Aplicada pelo Flyway (versão 1). O banco criou sozinho a PK (`pessoa_pkey`) e a regra de e-mail único (`pessoa_email_key`).
+
+- **Cada linha é uma coluna inteira:** `nome TIPO REGRAS`, e as regras ficam lado a lado (`NOT NULL UNIQUE`).
+- **`senha_hash`, não `senha`,** como no modelo: a coluna guarda o hash BCrypt, que tem sempre 60 caracteres.
