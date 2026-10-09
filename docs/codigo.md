@@ -69,3 +69,9 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 - **O nome do método vira a consulta:** `findByEmail` → `SELECT ... WHERE email = ?`.
 - `Optional` porque o login pode não achar ninguém.
 - Conferido: o app liga e encontra 1 repositório JPA.
+
+### BCrypt sem o Security completo (09/10/2026)
+
+**Só a peça do hash:** `spring-security-crypto` (7.1.1, versão controlada pelo Spring Boot). O BCrypt fica num lugar só, `config/SenhaConfig.java`, como um `PasswordEncoder`: o cadastro usa para gerar o hash e o login vai usar para conferir. As rotas continuam abertas; o Spring Security completo entra no login.
+
+**Por quê:** cada peça entra quando é usada, e um erro no cadastro é do código do cadastro, não de um `403` do Security. O Security completo já traz essa mesma peça, então nada se perde. Descartados: Security completo agora e SHA-256 na mão (rápido demais para senha).
