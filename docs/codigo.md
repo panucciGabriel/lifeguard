@@ -44,3 +44,13 @@ Aplicada pelo Flyway (versão 1). O banco criou sozinho a PK (`pessoa_pkey`) e a
 
 - **Cada linha é uma coluna inteira:** `nome TIPO REGRAS`, e as regras ficam lado a lado (`NOT NULL UNIQUE`).
 - **`senha_hash`, não `senha`,** como no modelo: a coluna guarda o hash BCrypt, que tem sempre 60 caracteres.
+
+### Classe `Pessoa` (09/10/2026)
+
+Em `model/Pessoa.java`.
+
+- **Pacote `model`:** classes que espelham tabelas, ao lado de `controller`.
+- **Tradução SQL → Java:** `BIGINT` → `Long`, `VARCHAR` → `String`, `senha_hash` → `senhaHash` (o Spring liga os nomes sozinho).
+- `NOT NULL` e `UNIQUE` não se repetem na classe: o banco já garante.
+- Construtor vazio `protected`, porque o JPA precisa dele para montar o objeto quando lê do banco.
+- Conferido: com `ddl-auto=validate`, o app liga, ou seja, a classe bate com a tabela.
