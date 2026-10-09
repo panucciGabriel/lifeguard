@@ -54,3 +54,4 @@ Em `model/Pessoa.java`.
 - `NOT NULL` e `UNIQUE` não se repetem na classe: o banco já garante.
 - Construtor vazio `protected`, porque o JPA precisa dele para montar o objeto quando lê do banco.
 - Conferido: com `ddl-auto=validate`, o app liga, ou seja, a classe bate com a tabela.
+- **Construtor com `nome`, `email` e `senhaHash`, sem `id`** (o banco gera) e **getters para os quatro**. **Sem setters:** nada muda depois da criação ainda; um setter entra quando uma história pedir.
