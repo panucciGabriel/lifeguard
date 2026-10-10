@@ -76,12 +76,13 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 
 **Por quê:** cada peça entra quando é usada, e um erro no cadastro é do código do cadastro, não de um `403` do Security. O Security completo já traz essa mesma peça, então nada se perde. Descartados: Security completo agora e SHA-256 na mão (rápido demais para senha).
 
-### ⏸️ Próximo passo: `PessoaService` (pausado em 09/10/2026)
+### `PessoaService` (09/10/2026)
 
-O Gabriel escreve `service/PessoaService.java` a partir do exemplo `LivroService` (passado no chat):
+- `@Service` com duas dependências `private final`, `PessoaRepository` e `PasswordEncoder`, recebidas pelo mesmo construtor (injeção de dependência).
+- `cadastrar(nome, email, senha)`: se `existsByEmail`, lança `IllegalArgumentException("E-mail já cadastrado")`; gera `senhaHash` com `passwordEncoder.encode`; cria a `Pessoa` e chama `save`. A senha pura nunca vai para o banco.
+- **Interface no construtor:** a primeira versão pedia `BCryptPasswordEncoder`. O bean do `SenhaConfig` está declarado como `PasswordEncoder` (a interface), o Spring procura pelo tipo declarado e o app não ligou (`required a bean of type BCryptPasswordEncoder`). **Lição:** peça a interface; a classe concreta fica só no `SenhaConfig`.
+- Conferido: o app liga.
 
-- `@Service`, com **duas** dependências `private final`, `PessoaRepository` e `PasswordEncoder`, recebidas **pelo mesmo construtor** (injeção de dependência).
-- Método `cadastrar(String nome, String email, String senha)`:
-  1. se `existsByEmail` → `throw new IllegalArgumentException("E-mail já cadastrado")`;
-  2. `String senhaHash = passwordEncoder.encode(senha);`
-  3. `new Pessoa(nome, email, senhaHash)` e `save`. Nunca salvar a senha.
+### Próximo passo
+
+A rota de cadastro (controller) que recebe nome, e-mail e senha e chama `PessoaService.cadastrar`.
