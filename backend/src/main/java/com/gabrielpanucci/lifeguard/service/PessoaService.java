@@ -1,5 +1,6 @@
 package com.gabrielpanucci.lifeguard.service;
 
+import com.gabrielpanucci.lifeguard.exception.EmailJaCadastradoException;
 import com.gabrielpanucci.lifeguard.model.Pessoa;
 import com.gabrielpanucci.lifeguard.repository.PessoaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,7 +20,7 @@ public class PessoaService {
 
     public Pessoa cadastrar(String nome, String email, String senha) {
         if (pessoaRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException("E-mail já cadastrado");
+            throw new EmailJaCadastradoException();
         }
         String senhaHash = passwordEncoder.encode(senha);
         Pessoa pessoa = new Pessoa(nome, email, senhaHash);

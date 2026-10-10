@@ -93,4 +93,15 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 
 - `POST /api/pessoas` com `@RequestBody CadastroRequest`, resposta `201` com `PessoaResponse` (sem senha).
 - Testado de verdade: o cadastro devolve `201` com `id`, `nome` e `email`, e o banco guarda um hash BCrypt de 60 caracteres (`$2a$10$...`), nunca a senha.
-- **Falta:** e-mail repetido devolve `500 Internal Server Error`. O certo é `409 Conflict` com a mensagem "E-mail já cadastrado".
+- E-mail repetido: resolvido em 10/10 (seção abaixo).
+- Ajustes (10/10): o método do controller passou a se chamar `cadastrar` e a resposta usa os dados salvos (`pessoa.getNome()`), não os do pedido.
+
+### E-mail repetido → 409: exceção própria + tratador central (10/10/2026)
+
+**Decisão:** o service lança `EmailJaCadastradoException` (pacote `exception`), e uma classe com `@RestControllerAdvice` a transforma em `409 Conflict` com a mensagem.
+
+**Por quê:** um lugar só para os erros da API inteira; o próximo erro (senha errada no login) entra lá também. A exceção própria evita que qualquer `IllegalArgumentException` de um bug vire um 409 com mensagem errada. Descartados: `try/catch` em cada controller e `ResponseStatusException` no service (o service passaria a saber de HTTP).
+
+Em `exception/EmailJaCadastradoException.java` e `exception/TratadorDeErros.java`. **Atenção:** `@ResponseStatus` sem o código usa o padrão, que é 500; por isso o `HttpStatus.CONFLICT`. O `@ExceptionHandler` sem parênteses funciona (o Spring olha o parâmetro do método).
+
+Testado: o 1º cadastro dá `201`; o mesmo e-mail de novo dá `409` com `{"erro":"E-mail já cadastrado"}`. **Cadastro (back-end) pronto.** Próximo: o login.
