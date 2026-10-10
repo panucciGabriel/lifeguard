@@ -105,3 +105,11 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 Em `exception/EmailJaCadastradoException.java` e `exception/TratadorDeErros.java`. **Atenção:** `@ResponseStatus` sem o código usa o padrão, que é 500; por isso o `HttpStatus.CONFLICT`. O `@ExceptionHandler` sem parênteses funciona (o Spring olha o parâmetro do método).
 
 Testado: o 1º cadastro dá `201`; o mesmo e-mail de novo dá `409` com `{"erro":"E-mail já cadastrado"}`. **Cadastro (back-end) pronto.** Próximo, pela ordem tabela → Repository → Service → Controller → tela: a tela de cadastro no front.
+
+### Front chama a API: CORS liberado no back-end (10/10/2026)
+
+**Decisão:** `config/CorsConfig.java` (escrito pelo Claude) libera `/api/**` para um único endereço, o do front. Esse endereço vem de `app.frontend-url=${FRONTEND_URL:http://localhost:3000}`: no computador vale `localhost:3000`; no Render, cadastrar `FRONTEND_URL` com o endereço da Vercel. O front lê o endereço da API de `NEXT_PUBLIC_API_URL`, em `frontend/.env.local` (fora do Git; na Vercel, cadastrar no painel).
+
+**Por quê:** é o jeito padrão e funciona igual em qualquer hospedagem; o front chama a API direto, e um erro do back aparece como erro do back. Descartados: *rewrite* do Next (duas viagens, erro confuso quando o Render hiberna) e Server Action (conceito novo agora, complica o login com token).
+
+Conferido: pedido vindo de `localhost:3000` recebe `Access-Control-Allow-Origin`; de outro endereço, `403`.
