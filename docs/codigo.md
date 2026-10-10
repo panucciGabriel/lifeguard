@@ -83,6 +83,8 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 - **Interface no construtor:** a primeira versão pedia `BCryptPasswordEncoder`. O bean do `SenhaConfig` está declarado como `PasswordEncoder` (a interface), o Spring procura pelo tipo declarado e o app não ligou (`required a bean of type BCryptPasswordEncoder`). **Lição:** peça a interface; a classe concreta fica só no `SenhaConfig`.
 - Conferido: o app liga.
 
-### Próximo passo
+### Rota de cadastro: entrada e saída com `record` (09/10/2026)
 
-A rota de cadastro (controller) que recebe nome, e-mail e senha e chama `PessoaService.cadastrar`.
+**Decisão:** `POST /api/pessoas` recebe um `CadastroRequest(nome, email, senha)` e devolve um `PessoaResponse(id, nome, email)`, os dois em `dto/`.
+
+**Por quê:** a resposta tem só o que foi escolhido para aparecer, e o `senhaHash` nunca sai do servidor. A classe do banco (`Pessoa`) e o formato da API ficam separados: um campo novo na tabela não vaza sozinho. Descartados: saída em `Map` (JSON montado na mão a cada rota) e `Pessoa` direto com `@JsonIgnore` (a entidade vira o formato da API).
