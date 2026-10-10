@@ -88,3 +88,9 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 **Decisão:** `POST /api/pessoas` recebe um `CadastroRequest(nome, email, senha)` e devolve um `PessoaResponse(id, nome, email)`, os dois em `dto/`.
 
 **Por quê:** a resposta tem só o que foi escolhido para aparecer, e o `senhaHash` nunca sai do servidor. A classe do banco (`Pessoa`) e o formato da API ficam separados: um campo novo na tabela não vaza sozinho. Descartados: saída em `Map` (JSON montado na mão a cada rota) e `Pessoa` direto com `@JsonIgnore` (a entidade vira o formato da API).
+
+### `PessoaController` (09/10/2026)
+
+- `POST /api/pessoas` com `@RequestBody CadastroRequest`, resposta `201` com `PessoaResponse` (sem senha).
+- Testado de verdade: o cadastro devolve `201` com `id`, `nome` e `email`, e o banco guarda um hash BCrypt de 60 caracteres (`$2a$10$...`), nunca a senha.
+- **Falta:** e-mail repetido devolve `500 Internal Server Error`. O certo é `409 Conflict` com a mensagem "E-mail já cadastrado".

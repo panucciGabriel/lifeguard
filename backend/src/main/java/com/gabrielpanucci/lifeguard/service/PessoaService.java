@@ -2,7 +2,6 @@ package com.gabrielpanucci.lifeguard.service;
 
 import com.gabrielpanucci.lifeguard.model.Pessoa;
 import com.gabrielpanucci.lifeguard.repository.PessoaRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
