@@ -104,4 +104,4 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 
 Em `exception/EmailJaCadastradoException.java` e `exception/TratadorDeErros.java`. **Atenção:** `@ResponseStatus` sem o código usa o padrão, que é 500; por isso o `HttpStatus.CONFLICT`. O `@ExceptionHandler` sem parênteses funciona (o Spring olha o parâmetro do método).
 
-Testado: o 1º cadastro dá `201`; o mesmo e-mail de novo dá `409` com `{"erro":"E-mail já cadastrado"}`. **Cadastro (back-end) pronto.** Próximo: o login.
+Testado: o 1º cadastro dá `201`; o mesmo e-mail de novo dá `409` com `{"erro":"E-mail já cadastrado"}`. **Cadastro (back-end) pronto.** Próximo, pela ordem tabela → Repository → Service → Controller → tela: a tela de cadastro no front.
