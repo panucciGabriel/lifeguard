@@ -19,8 +19,8 @@ public class PessoaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PessoaResponse registrar(@RequestBody CadastroRequest pedido) {
+    public PessoaResponse cadastrar(@RequestBody CadastroRequest pedido) {
         Pessoa pessoa = pessoaService.cadastrar(pedido.nome(), pedido.email(), pedido.senha());
-        return new PessoaResponse(pessoa.getId(), pedido.nome(), pedido.email());
+        return new PessoaResponse(pessoa.getId(), pessoa.getNome(), pessoa.getEmail());
     }
 }
