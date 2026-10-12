@@ -1,5 +1,6 @@
 package com.gabrielpanucci.lifeguard.service;
 
+import com.gabrielpanucci.lifeguard.exception.CredenciaisInvalidasException;
 import com.gabrielpanucci.lifeguard.exception.EmailJaCadastradoException;
 import com.gabrielpanucci.lifeguard.model.Pessoa;
 import com.gabrielpanucci.lifeguard.repository.PessoaRepository;
@@ -26,5 +27,15 @@ public class PessoaService {
         Pessoa pessoa = new Pessoa(nome, email, senhaHash);
         return pessoaRepository.save(pessoa);
 
+    }
+
+    public Pessoa entrar(String email, String senha) {
+        Pessoa pessoa = pessoaRepository.findByEmail(email)
+                .orElseThrow(() -> new CredenciaisInvalidasException());
+
+        if (!passwordEncoder.matches(senha, pessoa.getSenhaHash())) {
+            throw new CredenciaisInvalidasException();
+        }
+        return pessoa;
     }
 }
