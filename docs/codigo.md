@@ -113,3 +113,15 @@ Testado: o 1º cadastro dá `201`; o mesmo e-mail de novo dá `409` com `{"erro"
 **Por quê:** é o jeito padrão e funciona igual em qualquer hospedagem; o front chama a API direto, e um erro do back aparece como erro do back. Descartados: *rewrite* do Next (duas viagens, erro confuso quando o Render hiberna) e Server Action (conceito novo agora, complica o login com token).
 
 Conferido: pedido vindo de `localhost:3000` recebe `Access-Control-Allow-Origin`; de outro endereço, `403`.
+
+### Cadastro simultâneo → 409 também (12/10/2026)
+
+**Problema:** no teste da tela, um clique duplo mandou dois pedidos juntos. Os dois passavam pelo `existsByEmail` antes de qualquer um salvar; o segundo esbarrava no `UNIQUE` do banco e voltava `500`.
+
+**Decisão:** as duas pontas. No back-end, o `TratadorDeErros` também pega `DataIntegrityViolationException` e devolve `409` com o texto fixo "E-mail já cadastrado" (a mensagem original do banco é técnica e não vai para o usuário). No front, o botão fica desativado enquanto o pedido está em andamento.
+
+**Por quê:** a regra é do back-end, então ele precisa responder certo mesmo com pedidos simultâneos vindos de qualquer lugar; o botão desativado é cortesia da tela. **Cuidado:** esse erro do banco vale para qualquer regra quebrada; hoje a única regra de "não repetir" na tabela `pessoa` é a do e-mail. Se surgir outra, rever.
+
+Testado: 3 rodadas de 3 pedidos simultâneos, cada uma com um `201` e dois `409`. Próximo: o estado `enviando` na tela.
+
+Front (12/10): estado `enviando` em `app/cadastro/page.tsx`; o botão fica `disabled` e mostra "Cadastrando..." enquanto o pedido está em andamento. Testado no navegador: clique duplo manda um só `POST` (`201`), e o botão volta ao normal depois. **Tela de cadastro pronta.** Pendente: se a API estiver desligada, o `fetch` dá erro e o botão fica travado; tratar num passo separado.
