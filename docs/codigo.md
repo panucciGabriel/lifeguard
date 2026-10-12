@@ -145,3 +145,13 @@ As peças: `exception/CredenciaisInvalidasException` ("E-mail ou senha incorreto
 - **Cuidado:** a 1ª versão do controller devolvia o próprio `LoginRequest`, ou seja, a senha voltava na resposta. Corrigido para `PessoaResponse`.
 
 Testado: senha certa → `200` com `id`, `nome`, `email`; senha errada → `401`; e-mail inexistente → `401`, os dois com `{"erro":"E-mail ou senha incorretos"}`. Próximo: degrau 2, a rota devolve o token.
+
+### Login, degrau 2: biblioteca do token (12/10/2026)
+
+**Decisão:** a do próprio Spring. Agora entra só a peça que gera e lê o token, `spring-security-oauth2-jose` (versão controlada pelo Spring Boot), como foi com o `spring-security-crypto`: as rotas continuam abertas. No degrau 3 entra o `spring-boot-starter-oauth2-resource-server`, que já sabe conferir o token sozinho.
+
+`config/TokenConfig.java` (escrito pelo Claude): a chave HMAC-SHA256 vem de `app.jwt-secret=${JWT_SECRET}`, variável de ambiente do Windows (do usuário) com 64 caracteres aleatórios; no Render, cadastrar `JWT_SECRET` com outro valor. Bean `JwtEncoder` para o login assinar o token. O IntelliJ só enxerga a variável nova depois de fechado e aberto de novo.
+
+**Por quê:** no degrau 3, o Security confere o token com uma configuração curta, sem filtro escrito à mão (menos código de segurança onde um erro passa despercebido). Descartado: jjwt, a do saas-fitness-backend (exige filtro próprio no degrau 3).
+
+Conferido: a API liga, `/api/status` dá `200` e `/api/login` continua respondendo (nenhuma rota trancada).
