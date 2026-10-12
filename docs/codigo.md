@@ -125,3 +125,23 @@ Conferido: pedido vindo de `localhost:3000` recebe `Access-Control-Allow-Origin`
 Testado: 3 rodadas de 3 pedidos simultâneos, cada uma com um `201` e dois `409`. Próximo: o estado `enviando` na tela.
 
 Front (12/10): estado `enviando` em `app/cadastro/page.tsx`; o botão fica `disabled` e mostra "Cadastrando..." enquanto o pedido está em andamento. Testado no navegador: clique duplo manda um só `POST` (`201`), e o botão volta ao normal depois. **Tela de cadastro pronta.** Pendente: se a API estiver desligada, o `fetch` dá erro e o botão fica travado; tratar num passo separado.
+
+### Login: em degraus (12/10/2026)
+
+**Decisão:** o login (JWT com Spring Security, decidido em `arquitetura.md`) entra em quatro degraus, cada um testável:
+
+1. `POST /api/login` confere e-mail e senha e responde `200` ou `401`, ainda sem token (Service + Controller, como o cadastro).
+2. A mesma rota passa a devolver o token.
+3. O Spring Security entra e exige o token nas rotas.
+4. A tela de login no front.
+
+**Por quê:** o degrau 1 só usa o que já existe (`findByEmail`, `PasswordEncoder`, `TratadorDeErros`); as peças novas (token, Security) entram uma de cada vez, e um erro aponta para a peça certa. Descartados: tudo de uma vez no back-end (difícil saber qual peça falhou) e a tela primeiro (sem back-end para conversar).
+
+### Login, degrau 1: `POST /api/login` → `200` ou `401` (12/10/2026)
+
+As peças: `exception/CredenciaisInvalidasException` ("E-mail ou senha incorretos") + método no `TratadorDeErros` com `401 Unauthorized`; `PessoaService.entrar` (`findByEmail(...).orElseThrow(...)` e `passwordEncoder.matches(senha, pessoa.getSenhaHash())`); `dto/LoginRequest` (`email`, `senha`); `controller/LoginController`, sem `@ResponseStatus` (sucesso é `200`).
+
+- **Mesma mensagem** para e-mail inexistente e senha errada, para a API não revelar quem tem conta.
+- **Cuidado:** a 1ª versão do controller devolvia o próprio `LoginRequest`, ou seja, a senha voltava na resposta. Corrigido para `PessoaResponse`.
+
+Testado: senha certa → `200` com `id`, `nome`, `email`; senha errada → `401`; e-mail inexistente → `401`, os dois com `{"erro":"E-mail ou senha incorretos"}`. Próximo: degrau 2, a rota devolve o token.
