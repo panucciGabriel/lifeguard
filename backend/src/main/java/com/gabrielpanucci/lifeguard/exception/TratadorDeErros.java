@@ -22,4 +22,10 @@ public class TratadorDeErros {
     public Map<String, String> emailRepetidoNoBanco (DataIntegrityViolationException erro) {
         return Map.of("erro", "E-mail já cadastrado");
     }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, String> credenciaisInvalidas (CredenciaisInvalidasException erro) {
+        return Map.of("erro", erro.getMessage());
+    }
 }
