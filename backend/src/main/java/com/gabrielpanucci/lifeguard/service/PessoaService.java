@@ -38,4 +38,9 @@ public class PessoaService {
         }
         return pessoa;
     }
+
+    public Pessoa buscarPorId(Long id) {
+        return pessoaRepository.findById(id)
+                .orElseThrow(() -> new CredenciaisInvalidasException());
+    }
 }

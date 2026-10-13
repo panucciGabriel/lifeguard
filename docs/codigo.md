@@ -161,3 +161,15 @@ Conferido: a API liga, `/api/status` dá `200` e `/api/login` continua responden
 As peças: `service/TokenService.java` (`gerar(Pessoa)`: `subject` = id da pessoa, `issuedAt` e `expiresAt` = 24 horas, cabeçalho `HS256`), `dto/LoginResponse` (`token` + `PessoaResponse`) e o `LoginController` montando a resposta.
 
 Testado: login certo → `200` com `{"token":"eyJ...","pessoa":{...}}`; o token tem 3 partes, cabeçalho `{"alg":"HS256"}` e dados `{"sub":"20","iat":...,"exp":...}` com 24 horas de diferença. Senha errada continua `401`. **Degrau 2 pronto.** Próximo: degrau 3, o Spring Security exige o token.
+
+### Login, degrau 3: o Spring Security exige o token (13/10/2026)
+
+**Quem escreve o código:** desde 13/10, o autor escreve toda linha, inclusive config, `pom.xml` e `application.properties`. O `SenhaConfig`, o `CorsConfig`, o `TokenConfig` e as dependências do token são de antes dessa regra e foram escritos pelo Claude.
+
+O que mudou:
+- `pom.xml`: `spring-security-oauth2-jose` trocado por `spring-boot-starter-security-oauth2-resource-server` (nome do Boot 4).
+- `config/SecurityConfig.java`: CSRF desligado (token no cabeçalho, não cookie), CORS do `CorsConfig` respeitado, sem sessão (`STATELESS`); abertas só `POST /api/pessoas`, `POST /api/login` e `GET /api/status`; o resto exige token JWT (`Authorization: Bearer ...`). Bean `JwtDecoder` com a mesma `chaveDoToken` do `JwtEncoder`.
+- `PessoaService.buscarPorId` (`findById` herdado do `JpaRepository`; pessoa sumida → `401`).
+- `controller/EuController.java`: `GET /api/eu` lê o id do token (`@AuthenticationPrincipal Jwt`, `Long.valueOf(token.getSubject())`) e devolve a pessoa.
+
+Testado: cadastro `201` e login `200` sem token; `/api/eu` sem token `401`, com token adulterado `401`, com o token do login `200` com os dados da pessoa. Pré-requisição CORS do front no login: `200`. **Login no back-end pronto.** Próximo: degrau 4, a tela de login.
