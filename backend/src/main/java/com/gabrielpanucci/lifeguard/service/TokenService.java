@@ -25,7 +25,7 @@ public class TokenService {
 
         JwtClaimsSet dados = JwtClaimsSet.builder()
                 .subject(pessoa.getId().toString())
-                .issuedAt(Instant.now())
+                .issuedAt(agora)
                 .expiresAt(agora.plus(24, ChronoUnit.HOURS))
                 .build();
 

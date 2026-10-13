@@ -155,3 +155,9 @@ Testado: senha certa → `200` com `id`, `nome`, `email`; senha errada → `401`
 **Por quê:** no degrau 3, o Security confere o token com uma configuração curta, sem filtro escrito à mão (menos código de segurança onde um erro passa despercebido). Descartado: jjwt, a do saas-fitness-backend (exige filtro próprio no degrau 3).
 
 Conferido: a API liga, `/api/status` dá `200` e `/api/login` continua respondendo (nenhuma rota trancada).
+
+### Login, degrau 2: a rota devolve o token (12–13/10/2026)
+
+As peças: `service/TokenService.java` (`gerar(Pessoa)`: `subject` = id da pessoa, `issuedAt` e `expiresAt` = 24 horas, cabeçalho `HS256`), `dto/LoginResponse` (`token` + `PessoaResponse`) e o `LoginController` montando a resposta.
+
+Testado: login certo → `200` com `{"token":"eyJ...","pessoa":{...}}`; o token tem 3 partes, cabeçalho `{"alg":"HS256"}` e dados `{"sub":"20","iat":...,"exp":...}` com 24 horas de diferença. Senha errada continua `401`. **Degrau 2 pronto.** Próximo: degrau 3, o Spring Security exige o token.
