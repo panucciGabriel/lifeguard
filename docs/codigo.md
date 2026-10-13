@@ -173,3 +173,22 @@ O que mudou:
 - `controller/EuController.java`: `GET /api/eu` lê o id do token (`@AuthenticationPrincipal Jwt`, `Long.valueOf(token.getSubject())`) e devolve a pessoa.
 
 Testado: cadastro `201` e login `200` sem token; `/api/eu` sem token `401`, com token adulterado `401`, com o token do login `200` com os dados da pessoa. Pré-requisição CORS do front no login: `200`. **Login no back-end pronto.** Próximo: degrau 4, a tela de login.
+
+### Login, degrau 4: onde o front guarda o token (13/10/2026)
+
+**Decisão:** **cookie `httpOnly`** criado pelo back-end no login. Nenhum script do navegador lê o token; o navegador manda o cookie sozinho em cada pedido à API.
+
+Consequências, em passos:
+1. Login cria o cookie `token` (`HttpOnly`, `Secure`, `SameSite=Lax`, 24 horas) e para de devolver o token no corpo (senão um script ainda poderia lê-lo).
+2. O Security lê o token do cookie, não do cabeçalho `Authorization`.
+3. CORS com `allowCredentials(true)`, para o navegador aceitar e mandar o cookie.
+4. `POST /api/logout` apaga o cookie (o front não consegue, justamente por ser `httpOnly`).
+5. Tela de login no front com `fetch(..., { credentials: "include" })`.
+
+**CSRF:** com cookie, outro site poderia tentar disparar pedidos usando o cookie da pessoa. A proteção principal é o `SameSite=Lax` (o navegador não manda o cookie em `POST`/`PUT`/`DELETE` vindos de outro site) somado ao CORS restrito. Token CSRF do Spring fica como camada extra, se necessário.
+
+**Pendência para o deploy:** Vercel (`*.vercel.app`) e Render (`*.onrender.com`) são sites diferentes, e navegadores como o Safari bloqueiam cookie entre sites diferentes. Para o cookie funcionar em produção, front e API precisam estar no **mesmo site**: domínio próprio com subdomínios (`lifeguard.com.br` e `api.lifeguard.com.br`) ou o front repassando os pedidos da API (*rewrite* do Next). Decidir na etapa de deploy. No computador não há problema: `localhost:3000` e `localhost:8080` contam como o mesmo site.
+
+Descartados: `localStorage` (um script malicioso leria o token) e só memória (F5 desloga).
+
+**Ponto de retomada (13/10):** passo 1 do degrau 4. O Gabriel vai mudar o `LoginController.entrar`: novo parâmetro `HttpServletResponse resposta`, `ResponseCookie` `token` (`httpOnly`, `secure`, `SameSite=Lax`, `path "/"`, 24 horas) no cabeçalho `Set-Cookie`, retorno volta a `PessoaResponse` e `dto/LoginResponse.java` apagado. Depois: passos 2 a 5.
