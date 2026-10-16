@@ -1,5 +1,6 @@
 package com.gabrielpanucci.lifeguard.config;
 
+import jakarta.servlet.http.Cookie;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -8,7 +9,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.util.WebUtils;
 
 import javax.crypto.SecretKey;
 
@@ -35,5 +38,17 @@ public class SecurityConfig {
     @Bean
     public JwtDecoder jwtDecoder(SecretKey chaveDoToken) {
         return NimbusJwtDecoder.withSecretKey(chaveDoToken).build();
+    }
+
+    @Bean
+    public BearerTokenResolver lerTokenDoCookie() {
+        return pedido -> {
+            Cookie cookiePedido = WebUtils.getCookie(pedido,"token");
+            if (cookiePedido == null) {
+                return null;
+            } else {
+                return cookiePedido.getValue();
+            }
+        };
     }
 }
