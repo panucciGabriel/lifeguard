@@ -1,6 +1,7 @@
 # Etapa 4 — Arquitetura
 
-> **Fechada em 08/10/2026.** Next.js (Vercel) → API Spring Boot em três camadas, com login JWT (Render) → PostgreSQL (Neon).
+> **Fechada em 08/10/2026.** Next.js → API Spring Boot em três camadas, com login JWT → PostgreSQL.
+> **Mudança em 16/10/2026:** o deploy saiu dos serviços gratuitos (Vercel, Render, Neon) e vai para uma **VPS montada do zero** (ponto 5).
 
 ## Pontos a decidir
 
@@ -65,24 +66,42 @@ Tela → LancamentoController → LancamentoService → LancamentoRepository →
 
 **Por quê:** combina com front e back separados (ponto 1), é o que o saas-fitness usa e aparece muito em vaga Spring. Descartados: sessão (dá mais trabalho com front e back separados) e login de terceiros (ensina pouco, cria dependência e deixa a `senha_hash` sem uso).
 
-## 5. Onde o app vai rodar (08/10/2026)
+## 5. Onde o app vai rodar
 
-**Cada peça num serviço gratuito.** A configuração de verdade fica para a etapa 8 (deploy). Até lá, tudo roda no computador do Gabriel.
+### Decisão atual (16/10/2026): VPS montada do zero, em duas fases
 
-| Peça | Serviço |
-|------|---------|
-| Front-end (Next.js) | Vercel |
-| Back-end (Spring Boot) | Render |
-| Banco (PostgreSQL) | Neon |
+O servidor é montado do zero numa máquina virtual com Linux: tudo é instalado e configurado à mão. A meta principal do projeto é aprender, e montar o servidor faz parte do aprendizado.
 
-- **Limite conhecido:** no plano grátis o back-end dorme depois de uns 15 minutos sem uso, e o primeiro acesso demora cerca de 1 minuto.
-- **Dá para mudar para um servidor próprio (VPS) depois:** o `.jar` do Spring Boot e o Next.js rodam em qualquer máquina, e os dados vão com `pg_dump` / `pg_restore`.
+| Fase | Onde | Para quê |
+|------|------|----------|
+| 1. Treino | VM no computador do autor | Errar, quebrar e refazer sem custo. Só o autor acessa. |
+| 2. Produção | VM alugada na nuvem | Ligada 24 horas, com endereço público, para o casal usar. Repete o passo a passo da fase 1. |
 
-**Regras para a mudança continuar fácil:**
+Tudo numa máquina só:
+
+| Peça | No servidor |
+|------|-------------|
+| Porta de entrada | Nginx (recebe tudo e repassa: `/api` → Spring Boot, o resto → Next.js) |
+| Front-end | Next.js rodando com Node |
+| Back-end | o `.jar` do Spring Boot, como serviço do Linux |
+| Banco | PostgreSQL instalado na própria VM |
+
+- **Cookie do login resolvido:** com o Nginx entregando front e API no mesmo endereço, os dois contam como o mesmo site. A pendência do cookie em `codigo.md` deixa de existir.
+- **Sem o limite do plano grátis:** o back-end não dorme.
+- **Custo novo:** manutenção própria (atualizações, firewall, backup do banco, HTTPS).
+- **As duas regras de 08/10 continuam valendo** (abaixo). Foram feitas justamente para esta mudança.
+
+**Em aberto (decidir na etapa 8):** qual programa de VM no computador (o Windows 11 Home não tem Hyper-V; o caminho natural é o VirtualBox), qual Linux, qual provedor da VM alugada (Oracle Cloud grátis, Hetzner, Contabo…), se terá domínio próprio e como entra o HTTPS.
+
+**Por quê:** aprender a montar e manter um servidor de verdade, que era o objetivo do projeto ("do começo ao deploy"). Descartados: só a VM local (o app só funciona com o PC ligado, e a outra pessoa não acessaria) e só a VM alugada (errar custa mais e assusta).
+
+### Decisão anterior (08/10/2026, substituída)
+
+Cada peça num serviço gratuito: Vercel (Next.js), Render (Spring Boot), Neon (PostgreSQL). Limite: o back-end grátis dormia depois de uns 15 minutos sem uso. Já previa a mudança para VPS: o `.jar` e o Next.js rodam em qualquer máquina, e os dados vão com `pg_dump` / `pg_restore`.
+
+**Regras para a mudança continuar fácil (valem até hoje):**
 1. Endereços e senhas ficam em **variáveis de ambiente**, nunca no código.
-2. Nada de recursos que só existem num serviço (funções especiais da Vercel, branches do Neon). Só Spring Boot, Next.js e PostgreSQL comuns.
-
-**Por quê:** custo zero e acesso pelo celular de qualquer lugar. Descartados por agora: VPS (custo mensal e manutenção) e só local (a outra pessoa não conseguiria usar).
+2. Nada de recursos que só existem num serviço. Só Spring Boot, Next.js e PostgreSQL comuns.
 
 ---
 
@@ -90,9 +109,9 @@ Tela → LancamentoController → LancamentoService → LancamentoRepository →
 
 ```mermaid
 flowchart LR
-  Tela["Front-end<br/>Next.js · Vercel"] -- "pedido + token JWT" --> C
-  subgraph API["Back-end · Spring Boot · Render"]
+  Tela["Front-end<br/>Next.js"] -- "pedido + token JWT" --> C
+  subgraph API["Back-end · Spring Boot"]
     C[Controller] --> S[Service] --> R[Repository]
   end
-  R --> Banco[("PostgreSQL · Neon")]
+  R --> Banco[("PostgreSQL")]
 ```

@@ -189,6 +189,8 @@ Consequências, em passos:
 
 **Pendência para o deploy:** Vercel (`*.vercel.app`) e Render (`*.onrender.com`) são sites diferentes, e navegadores como o Safari bloqueiam cookie entre sites diferentes. Para o cookie funcionar em produção, front e API precisam estar no **mesmo site**: domínio próprio com subdomínios (`lifeguard.com.br` e `api.lifeguard.com.br`) ou o front repassando os pedidos da API (*rewrite* do Next). Decidir na etapa de deploy. No computador não há problema: `localhost:3000` e `localhost:8080` contam como o mesmo site.
 
+> **Resolvida em 16/10/2026:** o deploy vai para uma VPS própria, com o Nginx entregando front e API no mesmo endereço. Front e API passam a ser o mesmo site, sem domínio extra nem *rewrite*. Ver `arquitetura.md`, ponto 5.
+
 Descartados: `localStorage` (um script malicioso leria o token) e só memória (F5 desloga).
 
 **Ponto de retomada (13/10):** passo 1 do degrau 4. O Gabriel vai mudar o `LoginController.entrar`: novo parâmetro `HttpServletResponse resposta`, `ResponseCookie` `token` (`httpOnly`, `secure`, `SameSite=Lax`, `path "/"`, 24 horas) no cabeçalho `Set-Cookie`, retorno volta a `PessoaResponse` e `dto/LoginResponse.java` apagado. Depois: passos 2 a 5.
