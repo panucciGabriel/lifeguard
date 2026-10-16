@@ -193,4 +193,8 @@ Consequências, em passos:
 
 Descartados: `localStorage` (um script malicioso leria o token) e só memória (F5 desloga).
 
-**Ponto de retomada (13/10):** passo 1 do degrau 4. O Gabriel vai mudar o `LoginController.entrar`: novo parâmetro `HttpServletResponse resposta`, `ResponseCookie` `token` (`httpOnly`, `secure`, `SameSite=Lax`, `path "/"`, 24 horas) no cabeçalho `Set-Cookie`, retorno volta a `PessoaResponse` e `dto/LoginResponse.java` apagado. Depois: passos 2 a 5.
+**Passo 1 pronto (16/10/2026):** `LoginController.entrar` recebe `HttpServletResponse resposta`, monta `ResponseCookie.from("token", token)` com `httpOnly(true)`, `path("/")`, `secure(true)`, `sameSite("Lax")` e `maxAge(Duration.ofHours(24))`, e o põe na resposta com `resposta.addHeader("Set-Cookie", cookie.toString())`. O retorno voltou a ser `PessoaResponse` (só `id`, `nome`, `email`); `dto/LoginResponse.java` foi apagado.
+
+Testado: cadastro `201`; login certo `200` com `Set-Cookie: token=...; Path=/; Max-Age=86400; Expires=...; Secure; HttpOnly; SameSite=Lax` e corpo sem token; senha errada `401`.
+
+**Ponto de retomada:** passo 2, o Security lê o token do cookie. Até lá, `/api/eu` continua exigindo `Authorization: Bearer`, e o front não tem mais como pegar o token.
