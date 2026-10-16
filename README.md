@@ -15,4 +15,4 @@ Projeto de estudo de Gabriel Panucci: fazer uma aplicação inteira, do planejam
 | 5 | Setup | ✅ fechada | [docs/setup.md](docs/setup.md) |
 | 6 | Código | 🔄 em andamento | [docs/codigo.md](docs/codigo.md) |
 | 7 | Testes | ⏳ | |
-| 8 | Deploy | ⏳ | |
+| 8 | Deploy | 🔄 VM de treino criada | [docs/deploy.md](docs/deploy.md) |
