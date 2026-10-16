@@ -22,7 +22,7 @@
 
 **Entrar:** `ssh gabriel@127.0.0.1 -p 2222`, do terminal do Windows. Conferido: `sudo ss -tlnp | grep :22` mostra o `sshd` em `LISTEN` na porta 22.
 
-**Pendência:** o teclado da janela do VirtualBox (console da VM) ficou com o layout errado. Pelo SSH vale o teclado do Windows. Arrumar com `sudo dpkg-reconfigure keyboard-configuration`, que deve ser rodado de dentro do SSH.
+**Teclado do console (resolvido em 16/10):** o layout da janela do VirtualBox estava errado. Se voltar a acontecer: `sudo dpkg-reconfigure keyboard-configuration`, rodado pelo SSH.
 
 ### Próximos passos da fase 1
 Atualizar o sistema, firewall (`ufw`), entrar por chave em vez de senha, Java, PostgreSQL, Nginx, e por fim o LifeGuard rodando.
