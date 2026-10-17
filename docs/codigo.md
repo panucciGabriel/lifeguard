@@ -201,4 +201,8 @@ Testado: cadastro `201`; login certo `200` com `Set-Cookie: token=...; Path=/; M
 
 Testado: login `200` com cookie; `/api/eu` com o cookie `200`, sem cookie `401`, com o token adulterado `401`. Efeitos colaterais: (1) o cabeçalho `Authorization: Bearer` deixou de valer (`401`), o que importa para um app de celular no futuro; (2) **um cookie inválido trava até as rotas abertas**: com `token` adulterado, `POST /api/login`, `POST /api/pessoas` e `GET /api/status` respondem `401`. O Security tenta conferir todo token que acha, mesmo em rota `permitAll`. Na prática acontece se a chave do token mudar ou se o cookie for mexido, e a pessoa não consegue nem fazer login de novo.
 
-**Ponto de retomada:** decidir o que fazer com o efeito (2); depois, passo 3 (CORS com `allowCredentials(true)`).
+**Efeito (2) corrigido (16/10/2026):** a primeira coisa que o `lerTokenDoCookie` faz é ler `pedido.getRequestURI()`; se o caminho for `/api/login`, `/api/pessoas` ou `/api/status`, devolve `null` sem olhar o cookie. Testado com cookie adulterado: login `200`, cadastro `201`, status `200`; `/api/eu` continua `200` com cookie válido e `401` sem cookie ou com cookie inválido.
+
+> Atenção: a lista de rotas abertas agora está em **dois lugares** do `SecurityConfig` (o `permitAll` do `filtros` e o `if` do `lerTokenDoCookie`). Rota aberta nova precisa entrar nos dois. E o `if` compara só o caminho: se um dia existir um `GET /api/pessoas` protegido, ele também ignoraria o cookie.
+
+**Ponto de retomada:** passo 3, CORS com `allowCredentials(true)`.

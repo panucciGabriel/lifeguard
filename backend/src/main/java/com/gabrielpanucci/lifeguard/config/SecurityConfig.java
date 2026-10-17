@@ -43,7 +43,11 @@ public class SecurityConfig {
     @Bean
     public BearerTokenResolver lerTokenDoCookie() {
         return pedido -> {
-            Cookie cookiePedido = WebUtils.getCookie(pedido,"token");
+            String caminho = pedido.getRequestURI();
+            if (caminho.equals("/api/login") || caminho.equals("/api/pessoas") || caminho.equals("/api/status")) {
+                return null;
+            }
+            Cookie cookiePedido = WebUtils.getCookie(pedido, "token");
             if (cookiePedido == null) {
                 return null;
             } else {
