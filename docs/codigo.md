@@ -205,4 +205,6 @@ Testado: login `200` com cookie; `/api/eu` com o cookie `200`, sem cookie `401`,
 
 > Atenção: a lista de rotas abertas agora está em **dois lugares** do `SecurityConfig` (o `permitAll` do `filtros` e o `if` do `lerTokenDoCookie`). Rota aberta nova precisa entrar nos dois. E o `if` compara só o caminho: se um dia existir um `GET /api/pessoas` protegido, ele também ignoraria o cookie.
 
-**Ponto de retomada:** passo 3, CORS com `allowCredentials(true)`.
+**Passo 3 pronto (17/10/2026):** `CorsConfig` ganhou `.allowCredentials(true)` e também `.maxAge(3600)` (o navegador lembra a resposta do *preflight* por 1 hora; se uma mudança no CORS parecer não pegar, testar em aba anônima). Testado simulando o navegador: *preflight* e login vindos de `http://localhost:3000` → `200` com `Access-Control-Allow-Origin: http://localhost:3000` e `Access-Control-Allow-Credentials: true` (e o `Set-Cookie` no login); vindos de outra origem → `403`. Na VPS, com front e API no mesmo endereço, o CORS deixa de ser consultado; ele serve ao desenvolvimento (`3000` → `8080`).
+
+**Ponto de retomada:** passo 4, `POST /api/logout` apaga o cookie.
