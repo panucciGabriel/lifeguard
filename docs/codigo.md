@@ -207,4 +207,8 @@ Testado: login `200` com cookie; `/api/eu` com o cookie `200`, sem cookie `401`,
 
 **Passo 3 pronto (17/10/2026):** `CorsConfig` ganhou `.allowCredentials(true)` e também `.maxAge(3600)` (o navegador lembra a resposta do *preflight* por 1 hora; se uma mudança no CORS parecer não pegar, testar em aba anônima). Testado simulando o navegador: *preflight* e login vindos de `http://localhost:3000` → `200` com `Access-Control-Allow-Origin: http://localhost:3000` e `Access-Control-Allow-Credentials: true` (e o `Set-Cookie` no login); vindos de outra origem → `403`. Na VPS, com front e API no mesmo endereço, o CORS deixa de ser consultado; ele serve ao desenvolvimento (`3000` → `8080`).
 
-**Ponto de retomada:** passo 4, `POST /api/logout` apaga o cookie.
+**Passo 4 pronto (18/10/2026):** `controller/LogoutController.java`, `POST /api/logout`, método `void sair(HttpServletResponse resposta)`. Manda um cookie `token` vazio com as mesmas regras do login (mesmo nome e `path "/"`, senão o navegador não substitui o antigo) e `maxAge(0)`, pelo `Set-Cookie`. O logout é **aberto** (sair tem que funcionar mesmo com cookie velho ou inválido): entrou no `permitAll` de `POST` e no `if` do `lerTokenDoCookie`, os dois lugares da lista de rotas abertas.
+
+Testado: login `200` → `/api/eu` `200` → logout `200` com `Set-Cookie: token=; Path=/; Max-Age=0; ...` (o cookie some do navegador) → `/api/eu` `401`. Logout sem cookie `200`; com cookie adulterado `200`.
+
+**Ponto de retomada:** passo 5, tela de login no front com `fetch(..., { credentials: "include" })`.

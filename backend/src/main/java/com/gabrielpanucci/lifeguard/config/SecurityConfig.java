@@ -27,7 +27,7 @@ public class SecurityConfig {
                         sessao.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(rotas -> rotas
                         .requestMatchers(HttpMethod.POST, "/api/pessoas",
-                                "/api/login").permitAll()
+                                "/api/login", "/api/logout").permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/api/status").permitAll()
                         .anyRequest().authenticated())
@@ -44,7 +44,7 @@ public class SecurityConfig {
     public BearerTokenResolver lerTokenDoCookie() {
         return pedido -> {
             String caminho = pedido.getRequestURI();
-            if (caminho.equals("/api/login") || caminho.equals("/api/pessoas") || caminho.equals("/api/status")) {
+            if (caminho.equals("/api/login") || caminho.equals("/api/pessoas") || caminho.equals("/api/status") || caminho.equals("/api/logout")) {
                 return null;
             }
             Cookie cookiePedido = WebUtils.getCookie(pedido, "token");
