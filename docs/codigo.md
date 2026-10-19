@@ -211,4 +211,10 @@ Testado: login `200` com cookie; `/api/eu` com o cookie `200`, sem cookie `401`,
 
 Testado: login `200` → `/api/eu` `200` → logout `200` com `Set-Cookie: token=; Path=/; Max-Age=0; ...` (o cookie some do navegador) → `/api/eu` `401`. Logout sem cookie `200`; com cookie adulterado `200`.
 
-**Ponto de retomada:** passo 5, tela de login no front com `fetch(..., { credentials: "include" })`.
+**Passo 5 pronto (18/10/2026):** `frontend/app/login/page.tsx` (`localhost:3000/login`), copiada da tela de cadastro: campos e-mail e senha, função `login`, `fetch` para `/api/login` com corpo `{ email, senha }` e **`credentials: "include"`** (sem ele o navegador não manda nem aceita o cookie entre `3000` e `8080`), `200` → "Login realizado com sucesso!", `401` → a mensagem da API, botão "Entrando..." enquanto envia.
+
+Testado no Chrome: senha errada mostra "E-mail ou senha incorretos"; senha certa mostra a mensagem de sucesso; em DevTools → Application → Cookies o `token` aparece com HttpOnly marcado; `document.cookie` não mostra o `token` (só cookies de outros programas em `localhost`, porque cookie não separa por porta).
+
+**Degrau 4 pronto: login com cookie `httpOnly` de ponta a ponta.**
+
+**Ponto de retomada:** a tela de login ainda não leva a lugar nenhum depois do sucesso, e não há botão de sair. Próximos candidatos: ir para uma página protegida que usa `/api/eu`, e o botão "Sair" chamando `/api/logout`.
