@@ -1,9 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function InicioPage() {
     const [nome, setNome] = useState("");
+
+    useEffect(() => {
+        async function buscarNome() {
+            const response = await
+            fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/eu`, {
+                credentials: "include",
+            });
+
+            if (response.status === 200) {
+                const corpo = await response.json();
+                setNome(corpo.nome);
+            }
+        }   
+        buscarNome();
+    }, []);
 
     return ( 
         <main className="mx-auto max-w-sm p-8">
