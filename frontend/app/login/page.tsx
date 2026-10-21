@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 export default function LoginPage() {
@@ -7,6 +8,7 @@ export default function LoginPage() {
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const router = useRouter();
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,7 +22,7 @@ export default function LoginPage() {
     });
 
     if (response.status === 200) {
-      setMensagem("Login realizado com sucesso!");
+      router.push("/inicio")
     } else if (response.status === 401) {
       const corpo = await response.json();
       setMensagem(corpo.erro);
