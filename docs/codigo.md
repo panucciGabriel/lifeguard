@@ -218,3 +218,23 @@ Testado no Chrome: senha errada mostra "E-mail ou senha incorretos"; senha certa
 **Degrau 4 pronto: login com cookie `httpOnly` de ponta a ponta.**
 
 **Ponto de retomada:** a tela de login ainda não leva a lugar nenhum depois do sucesso, e não há botão de sair. Próximos candidatos: ir para uma página protegida que usa `/api/eu`, e o botão "Sair" chamando `/api/logout`.
+
+### Degrau 5: página protegida `/inicio` (20–21/10/2026)
+
+**Decisão:** primeiro uma página protegida, que é para onde o login leva e onde o botão "Sair" vai morar. Descartado: o botão "Sair" primeiro, porque ele não teria onde ficar.
+
+**Por quê `"use client"` + `useEffect`:** o cookie é `httpOnly` e está em `localhost:8080`, então quem precisa mandar o cookie é o **navegador**, com `credentials: "include"`. Um Server Component do Next faria o pedido a partir do servidor do front, que não tem o cookie do navegador.
+
+**Passo 1 (20/10):** `frontend/app/inicio/page.tsx` com `useState` para o `nome` e o título `nome ? "Bem-vindo, {nome}!" : "Carregando..."`. Testado: `/inicio` mostra "Carregando...".
+
+**Passo 2 (20/10):** um `useEffect` com a função `buscarNome`, que faz `fetch` `GET` para `/api/eu` com `credentials: "include"`. No `200`, `setNome(corpo.nome)`. Testado com uma conta de teste: sem login fica em "Carregando..." (`401`); depois do login aparece "Bem-vindo, Teste Inicio!". Em desenvolvimento, o `/api/eu` é chamado duas vezes porque o React roda o efeito em dobro de propósito (Strict Mode); no site publicado, roda uma vez.
+
+**Passo 3 (20/10):** `useRouter` de `next/navigation`. No `401`, `router.replace("/login")`. Usamos `replace` e não `push` para o "Voltar" não ficar num vai e volta entre `/login` e `/inicio`. Testado: sem cookie, `/inicio` pula para `/login`. Depois, o `router` entrou na lista do `useEffect` (`[router]`) para atender ao aviso `react-hooks/exhaustive-deps`. Nada muda no comportamento, porque o `router` não muda.
+
+**Passo 4 (21/10):** na tela de login, o caso `200` troca a mensagem de sucesso por `router.push("/inicio")`. Aqui é `push`, porque voltar ao login com "Voltar" é aceitável. **Atenção:** o editor importou sozinho `router` de `next/dist/shared/lib/router/router`, uma peça interna do sistema antigo de páginas, e o TypeScript recusou com `Property 'push' does not exist`. Regra prática: `import` vindo de `next/dist/...` é peça interna, e o certo vem de `next/navigation`. Testado: login com a conta de teste → `/inicio` com "Bem-vindo, Teste Inicio!".
+
+**Degrau 5 pronto: login → página protegida → volta ao login sem cookie.**
+
+> Pendência pequena: falta o `;` no fim de `router.push("/inicio")` no `login/page.tsx`. Funciona igual.
+
+**Ponto de retomada:** o botão "Sair" na `/inicio`, que chama `POST /api/logout` com `credentials: "include"` e depois `router.replace("/login")`.
