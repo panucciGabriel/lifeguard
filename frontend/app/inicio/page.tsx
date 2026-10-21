@@ -21,7 +21,7 @@ export default function InicioPage() {
             }
         }   
         buscarNome();
-    }, []);
+    }, [router]);
 
     return ( 
         <main className="mx-auto max-w-sm p-8">
