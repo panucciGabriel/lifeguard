@@ -235,6 +235,22 @@ Testado no Chrome: senha errada mostra "E-mail ou senha incorretos"; senha certa
 
 **Degrau 5 pronto: login → página protegida → volta ao login sem cookie.**
 
-> Pendência pequena: falta o `;` no fim de `router.push("/inicio")` no `login/page.tsx`. Funciona igual.
+> Pendência pequena: falta o `;` no fim de `router.push("/inicio")` no `login/page.tsx`. Funciona igual. *(Resolvida em 22/10, no commit do degrau 6.)*
 
 **Ponto de retomada:** o botão "Sair" na `/inicio`, que chama `POST /api/logout` com `credentials: "include"` e depois `router.replace("/login")`.
+
+### Degrau 6: botão "Sair" (22/10/2026)
+
+**Passo 1:** em `frontend/app/inicio/page.tsx`, a função `async function sair()`, que faz `fetch` `POST` para `/api/logout` com `credentials: "include"`, espera a resposta (`await`) e só depois faz `router.replace("/login")`. Sem o `credentials`, o navegador ignoraria o cookie vazio que o back-end manda. O `replace` impede que o "Voltar" leve de novo à `/inicio`.
+
+**Passo 2:** um `<button onClick={sair}>Sair</button>` dentro do `<main>`, depois do título, azul com `hover`. `onClick={sair}` sem parênteses: com `sair()`, a função rodaria ao desenhar a tela.
+
+Testado num navegador de teste com uma conta de teste: login → "Bem-vindo, Teste Sair!" com o botão → clicar em Sair → `/login` → abrir `/inicio` de novo volta para `/login` (o cookie foi apagado). `tsc` e lint sem avisos.
+
+**Degrau 6 pronto: entrar e sair.**
+
+> Observação: depois do "Sair", a tela de login reapareceu ainda com e-mail e senha preenchidos. O Next 16, com Cache Components ligado, guarda o estado das páginas já visitadas na navegação do lado do cliente. Ao abrir `/login` pelo endereço, os campos vêm vazios. Candidato a ajuste: limpar a senha ao sair, ou usar `window.location` no lugar do `router`.
+
+> Aviso do `next dev` em 22/10: a versão 16.4.0 do Next.js tem uma vulnerabilidade de segurança conhecida e o aviso recomenda atualizar. Ainda não foi feito.
+
+**Ponto de retomada:** decidir o próximo degrau (ajuste da senha no login depois do Sair, atualizar o Next.js, ou voltar à VM).
