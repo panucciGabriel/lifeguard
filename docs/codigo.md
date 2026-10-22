@@ -251,6 +251,18 @@ Testado num navegador de teste com uma conta de teste: login → "Bem-vindo, Tes
 
 > Observação: depois do "Sair", a tela de login reapareceu ainda com e-mail e senha preenchidos. O Next 16, com Cache Components ligado, guarda o estado das páginas já visitadas na navegação do lado do cliente. Ao abrir `/login` pelo endereço, os campos vêm vazios. Candidato a ajuste: limpar a senha ao sair, ou usar `window.location` no lugar do `router`.
 
-> Aviso do `next dev` em 22/10: a versão 16.4.0 do Next.js tem uma vulnerabilidade de segurança conhecida e o aviso recomenda atualizar. Ainda não foi feito.
+> Aviso do `next dev` em 22/10: a versão 16.4.0 do Next.js tem uma vulnerabilidade de segurança conhecida e o aviso recomenda atualizar. Ainda não foi feito. *(Resolvido em 22/10, ver abaixo.)*
 
-**Ponto de retomada:** decidir o próximo degrau (ajuste da senha no login depois do Sair, atualizar o Next.js, ou voltar à VM).
+### Next.js 16.4.0 → 16.4.2 (22/10/2026)
+
+O `npm audit` apontou 3 falhas no Next.js 16.0.0 a 16.4.0, uma delas **crítica**: execução de código remoto sem login (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr). Comando, dentro de `frontend/`:
+
+```
+npm install next@16.4.2 eslint-config-next@16.4.2 --save-exact
+```
+
+**Por quê:** é só uma versão de correções, então nada no código muda. Os dois pacotes andam juntos. O `--save-exact` mantém a versão fixa, sem `^`, como o resto do `package.json`. Descartado: `npm audit fix --force`, que mexe em tudo que achar necessário e, para os avisos que sobraram, rebaixaria o `eslint-config-next` para a 14.
+
+Conferido: `npm audit --omit=dev` dá 0 vulnerabilidades; `tsc`, lint e `npm run build` passam. Sobram 5 avisos "high" só em ferramentas de desenvolvimento (`braces`, dentro do `eslint-config-next`), que não vão para o site publicado.
+
+**Ponto de retomada:** a senha que continua preenchida no login depois do Sair, ou voltar à VM.
