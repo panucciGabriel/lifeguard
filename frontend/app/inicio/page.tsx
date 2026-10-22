@@ -23,11 +23,25 @@ export default function InicioPage() {
         buscarNome();
     }, [router]);
 
+    async function sair() {
+        await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/logout`, {
+            method: "POST",
+            credentials: "include",
+        });
+        router.replace("/login");
+        }
+
     return ( 
         <main className="mx-auto max-w-sm p-8">
             <h1 className="text-2xl font-semibold">
                 {nome ? `Bem-vindo, ${nome}!` : "Carregando..."}
             </h1>
+            <button
+                className="mt-4 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+                onClick={sair}
+            >
+                Sair
+            </button>
         </main>
     );
 }

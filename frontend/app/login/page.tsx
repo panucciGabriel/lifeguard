@@ -22,7 +22,7 @@ export default function LoginPage() {
     });
 
     if (response.status === 200) {
-      router.push("/inicio")
+      router.push("/inicio");
     } else if (response.status === 401) {
       const corpo = await response.json();
       setMensagem(corpo.erro);
