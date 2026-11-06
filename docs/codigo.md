@@ -249,7 +249,7 @@ Testado num navegador de teste com uma conta de teste: login → "Bem-vindo, Tes
 
 **Degrau 6 pronto: entrar e sair.**
 
-> Observação: depois do "Sair", a tela de login reapareceu ainda com e-mail e senha preenchidos. O Next 16, com Cache Components ligado, guarda o estado das páginas já visitadas na navegação do lado do cliente. Ao abrir `/login` pelo endereço, os campos vêm vazios. Candidato a ajuste: limpar a senha ao sair, ou usar `window.location` no lugar do `router`.
+> Observação: depois do "Sair", a tela de login reapareceu ainda com e-mail e senha preenchidos. O Next 16, com Cache Components ligado, guarda o estado das páginas já visitadas na navegação do lado do cliente. Ao abrir `/login` pelo endereço, os campos vêm vazios. Candidato a ajuste: limpar a senha ao sair, ou usar `window.location` no lugar do `router`. *(Resolvida em 06/11, ver abaixo.)*
 
 > Aviso do `next dev` em 22/10: a versão 16.4.0 do Next.js tem uma vulnerabilidade de segurança conhecida e o aviso recomenda atualizar. Ainda não foi feito. *(Resolvido em 22/10, ver abaixo.)*
 
@@ -265,4 +265,14 @@ npm install next@16.4.2 eslint-config-next@16.4.2 --save-exact
 
 Conferido: `npm audit --omit=dev` dá 0 vulnerabilidades; `tsc`, lint e `npm run build` passam. Sobram 5 avisos "high" só em ferramentas de desenvolvimento (`braces`, dentro do `eslint-config-next`), que não vão para o site publicado.
 
-**Ponto de retomada:** a senha que continua preenchida no login depois do Sair, ou voltar à VM.
+### Senha guardada depois do login e do Sair (06/11/2026)
+
+**Causa:** com `cacheComponents: true`, o Next não destrói a página ao navegar. Ele a esconde com o `<Activity>` do React (`display: none`) e mantém o `useState` e o DOM, em até 3 rotas (`node_modules/next/dist/docs/01-app/02-guides/preserving-ui-state.md`). A `/login` ficava escondida com a senha, e a `/inicio` com o nome da pessoa.
+
+**Mudança 1:** em `sair()`, `window.location.replace("/login")` no lugar de `router.replace("/login")`. O recarregamento apaga todo o estado do navegador, inclusive o nome da pessoa anterior, e é o que a documentação do Next recomenda para logout. O `replace` continua impedindo que o "Voltar" leve de novo à `/inicio`. O `router` fica na página, porque o `useEffect` usa.
+
+**Mudança 2:** `setSenha("")` no caso de `200` do login, antes do `router.push`. O teste da mudança 1 mostrou que, enquanto a pessoa está logada, a `/login` escondida ainda guardava a senha, e o "Voltar" mostrava o formulário preenchido. O e-mail fica, porque não é segredo. Com senha errada, a senha fica no campo para ser corrigida.
+
+Testado num navegador de teste com uma conta de teste, no caminho real (formulário de login → `/inicio` → Sair): depois do Sair, e-mail e senha vazios e nenhum "Bem-vindo" na página; logado, a senha escondida fica vazia, e o "Voltar" mostra a senha vazia; a `/inicio` sem cookie volta para `/login` (testado depois da mudança 1). `tsc`, lint e `npm run build` passam.
+
+**Ponto de retomada:** gastos e entradas, começando no papel (o que um lançamento guarda), ou voltar à VM.
