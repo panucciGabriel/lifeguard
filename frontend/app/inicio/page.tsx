@@ -28,7 +28,7 @@ export default function InicioPage() {
             method: "POST",
             credentials: "include",
         });
-        router.replace("/login");
+        window.location.replace("/login");
         }
 
     return ( 

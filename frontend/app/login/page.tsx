@@ -22,6 +22,7 @@ export default function LoginPage() {
     });
 
     if (response.status === 200) {
+      setSenha("");
       router.push("/inicio");
     } else if (response.status === 401) {
       const corpo = await response.json();
@@ -63,3 +64,4 @@ export default function LoginPage() {
     </main>
   );
 }
+
