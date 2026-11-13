@@ -83,5 +83,23 @@ Só a porta 80 foi liberada; a 443 (HTTPS) fica para a VM alugada, que terá dom
 | `127.0.0.1:2222` | `22` | SSH |
 | `127.0.0.1:8080` | `80` | Nginx |
 
+### 8. Banco e usuário do LifeGuard (13/11/2026) ✅
+
+Mesmo desenho do Windows (`setup.md`): usuário `lifeguard`, dono do banco `lifeguard`. As tabelas ficam para o Flyway, quando o back-end subir.
+
+```
+openssl rand -base64 24          # senha nova e forte, guardada fora do repositório
+sudo -u postgres psql
+CREATE USER lifeguard;
+\password lifeguard              # só isso na linha; a senha vai nas duas perguntas
+CREATE DATABASE lifeguard OWNER lifeguard;
+\q
+psql -h 127.0.0.1 -U lifeguard -d lifeguard -c "SELECT current_user;"   # responde: lifeguard
+```
+
+- A senha **não vai dentro de comando** (`CREATE USER ... PASSWORD '...'`), porque o histórico guarda tudo o que é digitado.
+- **Cuidado:** colada na mesma linha do `\password`, a senha é ignorada pelo psql, mas fica no histórico (`/var/lib/postgresql/.psql_history`).
+- A senha é diferente da do Windows.
+
 ### Próximos passos da fase 1
-Banco e usuário do LifeGuard no PostgreSQL, o back-end e o front-end rodando na VM como serviços, e o Nginx encaminhando `/api` para o Spring Boot e o resto para o Next.js.
+Back-end e front-end rodando na VM como serviços e o Nginx encaminhando `/api` para o Spring Boot e o resto para o Next.js.
