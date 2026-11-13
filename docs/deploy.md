@@ -54,5 +54,34 @@ Resultado: `Status: active`, só `OpenSSH` liberado (IPv4 e IPv6). As portas 80 
 - Aplicado com `sudo sshd -t` (sem erro) e `sudo systemctl reload ssh`, mantendo a sessão aberta como rede de segurança.
 - Testado em outro terminal: com chave entra direto; `ssh -o PubkeyAuthentication=no gabriel@127.0.0.1 -p 2222` é recusado com `Permission denied (publickey)`.
 
+### 5. Java (13/11/2026) ✅
+
+`sudo apt install openjdk-25-jdk-headless`, a mesma versão do Windows. `headless` = sem a parte gráfica, que um servidor não usa. `java -version`: `openjdk version "25.0.5.0.3" 2026-10-24`.
+
+### 6. PostgreSQL (13/11/2026) ✅
+
+`sudo apt install postgresql`. Versão 18.6, a mesma do Windows. Escuta só na própria VM: `sudo ss -tlnp | grep 5432` mostra `127.0.0.1:5432`. O banco e o usuário do LifeGuard ainda não foram criados.
+
+### 7. Nginx (13/11/2026) ✅
+
+```
+sudo apt install nginx
+sudo ufw allow 'Nginx HTTP'
+curl -I http://localhost        # HTTP/1.1 200 OK
+```
+
+Só a porta 80 foi liberada; a 443 (HTTPS) fica para a VM alugada, que terá domínio. Para ver do Windows, um segundo redirecionamento no NAT, também preso ao `127.0.0.1`:
+
+```
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" controlvm lifeguard-vps natpf1 "http,tcp,127.0.0.1,8080,,80"
+```
+
+`http://127.0.0.1:8080` no navegador do Windows abre a página "Welcome to nginx!".
+
+| Windows | VM | Para quê |
+|---------|----|----------|
+| `127.0.0.1:2222` | `22` | SSH |
+| `127.0.0.1:8080` | `80` | Nginx |
+
 ### Próximos passos da fase 1
-Java, PostgreSQL, Nginx (com as portas 80 e 443 no `ufw`) e por fim o LifeGuard rodando. Pelo plano de 100 dias, só depois de gastos e entradas prontos no app.
+Banco e usuário do LifeGuard no PostgreSQL, o back-end e o front-end rodando na VM como serviços, e o Nginx encaminhando `/api` para o Spring Boot e o resto para o Next.js.
