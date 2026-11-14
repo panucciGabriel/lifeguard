@@ -114,6 +114,7 @@ Um ponto de salvamento: se algo quebrar depois, a VM volta para este estado. Tir
 - O `*` no `list` marca o snapshot atual: o que for feito depois fica "em cima" dele.
 - Para voltar (com a VM desligada): `VBoxManage snapshot lifeguard-vps restore "fase1-passo8"`.
 - Nome sem acento e sem espaço. Na VM alugada, o equivalente é o snapshot do painel do provedor.
+- **Segundo snapshot, `fase1-passo12` (14/11/2026)**, depois dos passos 10 a 12, também com a VM desligada. Descrição: "14/11/2026: + Node 24, fuso de Brasília, swap 2 GB conferido". O `list` mostra a árvore: `fase1-passo12` recuado embaixo de `fase1-passo8`, com o `*`.
 
 ### 10. Node.js (14/11/2026) ✅
 
