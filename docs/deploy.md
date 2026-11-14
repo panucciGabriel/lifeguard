@@ -131,5 +131,30 @@ O Next.js precisa do Node. Regra: a mesma versão principal do Windows (Node 24,
 - `node -v` → `v24.22.3` · `npm -v` → `11.19.1`. No Windows: Node `24.14.0`, npm 11. A versão principal bate.
 - `rm nodesource_setup.sh` no fim.
 
+### 11. Fuso horário (14/11/2026) ✅
+
+O padrão de servidor é UTC: 00:06 em Brasília aparecia como 03:06, o que joga um gasto feito às 23h para o dia seguinte nos logs.
+
+```
+timedatectl                                      # Time zone: Etc/UTC
+sudo timedatectl set-timezone America/Sao_Paulo
+timedatectl                                      # Local time 00:08 -03 · Universal time 03:08 UTC
+```
+
+- `System clock synchronized: yes` e `NTP service: active`: o relógio é acertado pela internet. O `RTC time` (relógio da placa virtual) pode ficar uns minutos diferente; não importa.
+- **Pendente:** o PostgreSQL guarda o próprio fuso (`timezone` no `postgresql.conf`), gravado em UTC na instalação. Conferir quando o back-end subir, junto com o tipo das datas no banco.
+
+### 12. Swap (14/11/2026) ✅ (já existia)
+
+O instalador do Ubuntu Server criou um swap sozinho, então não foi preciso criar nada.
+
+```
+free -h          # Mem: 1.6Gi total · Swap: 2.0Gi
+swapon --show    # /swap.img  file  2G
+```
+
+- A memória aparece como 1,6 GiB, e não 2 GB: parte fica reservada para o sistema e o vídeo virtual.
+- 2 GB de swap são uma reserva suficiente para Java + PostgreSQL + Next.js nessa VM. Se o `free -h` mostrar o swap muito usado com o app rodando, é sinal de dar mais memória à VM (ou escolher um plano maior na VM alugada).
+
 ### Próximos passos da fase 1
 Back-end e front-end rodando na VM como serviços e o Nginx encaminhando `/api` para o Spring Boot e o resto para o Next.js.
