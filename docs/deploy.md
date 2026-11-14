@@ -101,5 +101,19 @@ psql -h 127.0.0.1 -U lifeguard -d lifeguard -c "SELECT current_user;"   # respon
 - **Cuidado:** colada na mesma linha do `\password`, a senha é ignorada pelo psql, mas fica no histórico (`/var/lib/postgresql/.psql_history`).
 - A senha é diferente da do Windows.
 
+### 9. Snapshot da VM (13/11/2026) ✅
+
+Um ponto de salvamento: se algo quebrar depois, a VM volta para este estado. Tirado com a VM **desligada** (`sudo poweroff`), por ser mais limpo e menor (não guarda a memória). `VBoxManage list runningvms` vazio confirma que ela desligou.
+
+```
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" snapshot lifeguard-vps take "fase1-passo8" --description "13/11/2026: atualizada, firewall, só chave SSH, Java 25, PostgreSQL 18.6 com o banco lifeguard, Nginx"
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" snapshot lifeguard-vps list
+```
+
+- Saiu primeiro como `false-passo8` (erro de digitação) e foi renomeado com `snapshot lifeguard-vps edit "false-passo8" --name "fase1-passo8"`.
+- O `*` no `list` marca o snapshot atual: o que for feito depois fica "em cima" dele.
+- Para voltar (com a VM desligada): `VBoxManage snapshot lifeguard-vps restore "fase1-passo8"`.
+- Nome sem acento e sem espaço. Na VM alugada, o equivalente é o snapshot do painel do provedor.
+
 ### Próximos passos da fase 1
 Back-end e front-end rodando na VM como serviços e o Nginx encaminhando `/api` para o Spring Boot e o resto para o Next.js.
