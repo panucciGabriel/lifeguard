@@ -275,4 +275,21 @@ Conferido: `npm audit --omit=dev` dá 0 vulnerabilidades; `tsc`, lint e `npm run
 
 Testado num navegador de teste com uma conta de teste, no caminho real (formulário de login → `/inicio` → Sair): depois do Sair, e-mail e senha vazios e nenhum "Bem-vindo" na página; logado, a senha escondida fica vazia, e o "Voltar" mostra a senha vazia; a `/inicio` sem cookie volta para `/login` (testado depois da mudança 1). `tsc`, lint e `npm run build` passam.
 
-**Ponto de retomada:** gastos e entradas, começando no papel (o que um lançamento guarda), ou voltar à VM.
+### Tabela `grupo` (07/12/2026)
+
+Primeiro passo de gastos e entradas. Em `V2__criar_tabela_grupo.sql`:
+
+```sql
+CREATE TABLE grupo (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome  VARCHAR(50) NOT NULL,
+    codigo_convite VARCHAR(6) NOT NULL UNIQUE
+);
+```
+
+- **Ordem das tabelas: `grupo` → `categoria` → `lancamento`.** Uma FK só pode apontar para uma tabela que já existe. A `lancamento` aponta para `pessoa`, `grupo` e `categoria`, e a `categoria` aponta para `grupo`.
+- **`codigo_convite` tem 6 caracteres,** o tamanho do código do modelo (ex.: `K7P2QX`).
+
+Aplicada pelo Flyway (versão 2) no banco local. Conferido no banco: as três colunas, a PK (`grupo_pkey`) e o código único (`grupo_codigo_convite_key`).
+
+**Ponto de retomada:** `V3`, tabela `categoria`, a primeira com FK (`grupo_id`, opcional). Depois, `lancamento`.
