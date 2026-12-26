@@ -292,4 +292,21 @@ CREATE TABLE grupo (
 
 Aplicada pelo Flyway (versão 2) no banco local. Conferido no banco: as três colunas, a PK (`grupo_pkey`) e o código único (`grupo_codigo_convite_key`).
 
-**Ponto de retomada:** `V3`, tabela `categoria`, a primeira com FK (`grupo_id`, opcional). Depois, `lancamento`.
+### Tabela `categoria` (26/12/2026)
+
+Em `V3__criar_tabela_categoria.sql`, a primeira com chave estrangeira:
+
+```sql
+CREATE TABLE categoria (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    grupo_id BIGINT REFERENCES grupo(id)
+);
+```
+
+- **`grupo_id` aceita vazio.** A categoria padrão do app não tem grupo.
+- **`nome` não é único:** dois grupos podem ter uma categoria com o mesmo nome.
+
+Aplicada pelo Flyway (versão 3) no banco local. Testado no banco, com rollback: categoria sem grupo é aceita; sem nome e com grupo inexistente são recusadas.
+
+**Ponto de retomada:** `V4`, tabela `lancamento` (três FKs: `pessoa_id`, `grupo_id` e `categoria_id`). As categorias padrão ("Mercado", "Transporte"…) ainda não foram inseridas.

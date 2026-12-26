@@ -1,0 +1,5 @@
+CREATE TABLE categoria (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    grupo_id BIGINT REFERENCES grupo(id)
+);
